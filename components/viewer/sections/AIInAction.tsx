@@ -204,7 +204,7 @@ export function AIInAction({ part }: { part?: boolean }) {
       part={part}
       eyebrow="AI in Action"
       title="Where I'm applying AI."
-      intro="Each initiative separates what I worked on from what I explored, with an honest status: Idea → Prototype → Pilot → In production."
+      intro="Each initiative shows the workflow before and after, what I personally worked on, and an honest status: Idea → Prototype → Pilot → In production."
     >
       <div className="mt-10 space-y-6">
         {content.aiInitiatives.map((init) => (
