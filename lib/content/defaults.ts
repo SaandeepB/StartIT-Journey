@@ -279,8 +279,6 @@ export const DEFAULT_CONTENT: Content = {
       rotationId: R1,
       rating: "Exceeds Expectations",
       ratingScale: "",
-      numericValue: null,
-      scaleMax: null,
       category: "Exceeds on all 3 objectives, midterm and final",
       managerFeedback:
         "“It's been a joy to work with Saandeep over the past 6 months… He is technically skilled, a thoughtful problem solver, and fun to be around. The whole team has had nothing but positive things to say about him, and he is always welcome back at the SDP team in the future. He completed all 3 rotational objectives beyond expectations, and also helped out with other projects. I think he'll have a long and successful career here at Siemens.”",
@@ -301,8 +299,6 @@ export const DEFAULT_CONTENT: Content = {
       rotationId: R2,
       rating: "Exceeds Expectations",
       ratingScale: "",
-      numericValue: null,
-      scaleMax: null,
       category: "Exceeds on all 3 objectives (final)",
       managerFeedback:
         "“Over the course of the program, Saandeep has demonstrated a strong willingness to learn, adaptability, and a positive attitude toward new challenges. He has consistently incorporated feedback into his work, become more independent over time, and contributed meaningfully to the team's objectives.”",
@@ -327,8 +323,6 @@ export const DEFAULT_CONTENT: Content = {
       rotationId: R3,
       rating: "In progress",
       ratingScale: "",
-      numericValue: null,
-      scaleMax: null,
       category: "",
       managerFeedback: "",
       feedbackSource: "Rotation runs until December 2026",
@@ -338,14 +332,6 @@ export const DEFAULT_CONTENT: Content = {
     },
   ],
 
-  feedbackThemes: [
-    { theme: "Curiosity and a strong willingness to learn", type: "strength", rotationIds: [R1, R2], note: "" },
-    { theme: "Technical skill and aptitude", type: "strength", rotationIds: [R1, R2], note: "" },
-    { theme: "Independence and resourcefulness on large tasks", type: "strength", rotationIds: [R1], note: "" },
-    { theme: "Making complex data simple for stakeholders", type: "strength", rotationIds: [R1], note: "" },
-    { theme: "Independence in a new domain", type: "improved", rotationIds: [R2], note: "" },
-    { theme: "Confidence in sharing ideas and owning complex work", type: "developing", rotationIds: [R2], note: "" },
-  ],
 
   learning: [
     {
@@ -366,13 +352,69 @@ export const DEFAULT_CONTENT: Content = {
     },
   ],
 
+  moments: [
+    {
+      type: "high",
+      isSample: false,
+      title: "Training the Analytics & Insights team on Amplitude",
+      rotationId: R1,
+      description:
+        "After rebuilding the Amplitude dashboards, I ran a training session for the Analytics & Insights team. Seeing them gain confidence in using Amplitude and the dashboards made the work feel complete.",
+      lesson: "",
+    },
+    {
+      type: "low",
+      isSample: false,
+      title: "Not meeting the team in person",
+      rotationId: R1,
+      description: "I worked with the team remotely and, to date, haven't met any of them in person.",
+      lesson: "",
+    },
+    {
+      type: "high",
+      isSample: false,
+      title: "A complete 180 from analytics",
+      rotationId: R2,
+      description:
+        "Coming from an analytics background, SEM was a completely different world. I learned what the team does, and by the end of the rotation I was handling some responsibilities of my own with limited hand-holding.",
+      lesson: "",
+    },
+    {
+      type: "low",
+      isSample: false,
+      title: "Niche solution domains with little search demand",
+      rotationId: R2,
+      description:
+        "SD11 and SD21 are highly specialised, so search demand and keyword volume were limited. It took careful thought about campaign structure, targeting and what performance to expect.",
+      lesson: "Success in niche campaigns shows up as relevant engagement and qualified clicks, not just traffic volume.",
+    },
+    {
+      type: "high",
+      isSample: false,
+      title: "Seeing the whole marketing workflow",
+      rotationId: R3,
+      description:
+        "Field execution was the furthest from analytics, but it filled in an important piece. I started in the back end, where the numbers are analysed; moved to SEM, which runs online execution; and ended in field execution. I now understand the marketing workflow end to end, and where my analytics and AI skills can support each team better.",
+      lesson: "",
+    },
+    {
+      type: "low",
+      isSample: false,
+      title: "The Italian dream that was short-lived",
+      rotationId: R3,
+      description: "Working with the EMEA zone came with the hope of going to Italy. Visa constraints meant I couldn't go.",
+      lesson: "",
+    },
+  ],
+
   beyond: [
     {
       kind: "activity",
       isSample: false,
       title: "Trainer — Siemens GPT",
       context: "Alongside the rotations",
-      description: "[What you trained colleagues on, who attended, and how many sessions you ran.]",
+      description:
+        "After AiM Level 0, a course showcasing what Siemens GPT can do, qualified employees were invited to sign up as trainers. I was accepted into the trainer cohort.",
       images: [],
     },
     {
@@ -380,7 +422,7 @@ export const DEFAULT_CONTENT: Content = {
       isSample: false,
       title: "Mentor — Siemens Immersive Design Challenge",
       context: "Alongside the rotations",
-      description: "[Who you mentored and what the challenge involved.]",
+      description: "Mentored a team from the US, pointing them to relevant resources on Siemens software.",
       images: [],
     },
     {

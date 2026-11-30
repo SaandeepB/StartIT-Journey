@@ -77,10 +77,10 @@ export const ProjectStatusEnum = z.enum([
 export const LevelEnum = z.enum(["none", "introduced", "practiced", "applied"]);
 export type Level = z.infer<typeof LevelEnum>;
 
+export const MomentTypeEnum = z.enum(["high", "low", "turning"]);
+
 export const AiStatusEnum = z.enum(["idea", "prototype", "pilot", "production"]);
 export type AiStatus = z.infer<typeof AiStatusEnum>;
-
-export const ThemeTypeEnum = z.enum(["strength", "improved", "developing"]);
 
 /* ── Building blocks ─────────────────────────────────────────────────────── */
 
@@ -169,12 +169,6 @@ export const ReviewSchema = z.object({
   rotationId: rotationRef(),
   rating: text("Exactly as written on the review, e.g. “Exceeds Expectations” or “4”"),
   ratingScale: text("The scale used, e.g. “1–5” or “Below / Meets / Exceeds”"),
-  numericValue: meta(z.number().nullable().default(null), {
-    help: "Only if the scale is numeric. Used for the comparison chart when all scales match.",
-  }),
-  scaleMax: meta(z.number().nullable().default(null), {
-    help: "Top of the numeric scale, e.g. 5",
-  }),
   category: text("Performance category / band, e.g. “Strong Performer”"),
   managerFeedback: longText("Manager feedback — quote or faithful paraphrase", 5),
   feedbackSource: text("e.g. Final rotation review, March 2026"),
@@ -183,16 +177,6 @@ export const ReviewSchema = z.object({
   supportingExamples: strList("Examples of work that support the feedback"),
 });
 export type Review = z.infer<typeof ReviewSchema>;
-
-export const FeedbackThemeSchema = z.object({
-  theme: text("A recurring theme, e.g. “Takes ownership of ambiguous work”"),
-  type: meta(ThemeTypeEnum.default("strength"), {
-    help: "Strength = consistent · Improved = got measurably better · Developing = still growing",
-  }),
-  rotationIds: rotationRefs("Rotations where this theme appeared in feedback"),
-  note: text("Optional supporting note"),
-});
-export type FeedbackTheme = z.infer<typeof FeedbackThemeSchema>;
 
 /* ── Learning curve ──────────────────────────────────────────────────────── */
 
@@ -219,6 +203,20 @@ export const LearningDomainSchema = z.object({
 });
 export type LearningDomain = z.infer<typeof LearningDomainSchema>;
 
+/* ── Highs, lows, turning points ─────────────────────────────────────────── */
+
+export const MomentSchema = z.object({
+  type: MomentTypeEnum.default("high"),
+  isSample: meta(z.boolean().default(false), {
+    label: "Sample content",
+    help: "Sample items display a “replace me” badge until you turn this off",
+  }),
+  title: text(),
+  rotationId: rotationRef("Optional"),
+  description: longText("What happened — keep it specific and honest"),
+  lesson: longText("What you learned or how you adapted", 3),
+});
+export type Moment = z.infer<typeof MomentSchema>;
 
 /* ── Beyond the rotations ────────────────────────────────────────────────── */
 
@@ -365,8 +363,8 @@ export const ContentSchema = z.object({
   rotations: z.array(RotationSchema).default([]),
   projects: z.array(ProjectSchema).default([]),
   performance: z.array(ReviewSchema).default([]),
-  feedbackThemes: z.array(FeedbackThemeSchema).default([]),
   learning: z.array(LearningDomainSchema).default([]),
+  moments: z.array(MomentSchema).default([]),
   beyond: z.array(BeyondSchema).default([]),
   aiInitiatives: z.array(AiInitiativeSchema).default([]),
   connectingDots: ConnectingDotsSchema,
@@ -389,11 +387,11 @@ export const EDITOR_SECTIONS: {
 }[] = [
   { group: "01 Introduction", key: "profile", title: "Profile & introduction", description: "Name, program, headline, narrative, key capabilities and photo." },
   { group: "02 The Journey", key: "rotations", title: "Rotations", description: "The three teams: dates, people, responsibilities, tools, learnings and your ranking." },
+  { group: "02 The Journey", key: "moments", title: "Highs, lows & turning points", description: "Shown inside each rotation. Pick the rotation each moment belongs to." },
   { group: "02 The Journey", key: "beyond", title: "Beyond the rotations", description: "Roles outside your rotations and memories worth sharing, with photos." },
   { group: "03 Projects & Impact", key: "projects", title: "Projects", description: "Case studies organised by rotation. The most important section." },
   { group: "03 Projects & Impact", key: "aiInitiatives", title: "AI initiatives", description: "Before/after workflows, what you built, status and next steps." },
   { group: "04 Growth & Feedback", key: "performance", title: "Performance reviews", description: "Final ratings, scales, manager feedback and supporting evidence." },
-  { group: "04 Growth & Feedback", key: "feedbackThemes", title: "Feedback themes", description: "Recurring strengths, improvements and development areas." },
   { group: "04 Growth & Feedback", key: "learning", title: "Learning curve", description: "Capabilities and the level reached in each rotation." },
   { group: "05 What's Next", key: "connectingDots", title: "Connecting the dots", description: "The strategic synthesis across rotations." },
   { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Role title, positioning, pillars and closing message." },

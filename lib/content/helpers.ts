@@ -3,6 +3,7 @@ import type {
   Capability,
   Content,
   Level,
+  Moment,
   Ownership,
   Project,
   Review,
@@ -82,27 +83,13 @@ export const AI_STATUS: Record<AiStatus, { label: string; description: string }>
   production: { label: "In production", description: "Relied on in day-to-day work" },
 };
 
-export const THEME_TYPE = {
-  strength: { label: "Consistent strengths", short: "Strength" },
-  improved: { label: "Skills that improved", short: "Improved" },
-  developing: { label: "Still developing", short: "Developing" },
+export const MOMENT_TYPE = {
+  high: { label: "Highs", singular: "High", intro: "Work I am proud of and moments that mattered." },
+  low: { label: "Lows & lessons", singular: "Low", intro: "What did not go to plan, and how I adapted." },
+  turning: { label: "Turning points", singular: "Turning point", intro: "Moments that changed how I think about the work." },
 } as const;
 
 /* ── Rules ───────────────────────────────────────────────────────────────── */
-
-const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
-
-/**
- * Ratings may only be compared numerically when every rotation has a numeric
- * value on the same scale. Otherwise the viewer shows them side by side only.
- */
-export function compatibleScales(reviews: Review[]): boolean {
-  if (reviews.length < 2) return false;
-  if (!reviews.every((r) => r.numericValue != null && r.scaleMax != null && r.scaleMax > 0)) return false;
-  const max = reviews[0].scaleMax;
-  const scale = norm(reviews[0].ratingScale);
-  return reviews.every((r) => r.scaleMax === max && norm(r.ratingScale) === scale);
-}
 
 export function isPlaceholder(value: string | undefined): boolean {
   return !!value && /^\s*\[[^\]]*\]\s*$/.test(value);
@@ -134,6 +121,10 @@ export function summaryStats(content: Content) {
     beyond: content.beyond.filter((b) => b.kind === "activity" && !b.isSample).length,
     duration: content.profile.totalDurationLabel,
   };
+}
+
+export function momentsFor(content: Content, rotationId: string): Moment[] {
+  return content.moments.filter((m) => m.rotationId === rotationId);
 }
 
 export function featuredProjects(content: Content): Project[] {

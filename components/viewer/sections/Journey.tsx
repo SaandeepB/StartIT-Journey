@@ -7,6 +7,7 @@ import { ArrowRight, Check, Lightbulb } from "lucide-react";
 import { useContent } from "../ContentContext";
 import { useProjectDialog } from "../ProjectDialog";
 import { Chips, OwnershipBadge } from "../ProjectBits";
+import { RotationMoments } from "./Moments";
 import { Beyond } from "./Beyond";
 import { Badge } from "@/components/ui/Badge";
 import { Container, Label, SectionHeading } from "@/components/ui/SectionHeading";
@@ -149,6 +150,10 @@ export function RotationDetail({ index, standalone }: { index: number; standalon
           </Link>
         )}
       </div>
+
+      <div className="lg:col-span-12">
+        <RotationMoments rotationId={rotation.id} />
+      </div>
     </div>
   );
 }
@@ -165,7 +170,7 @@ export function Journey() {
           number="02"
           eyebrow="The Journey"
           title="Three teams. Three vantage points on the same marketing engine."
-          intro="Each rotation covered a different part of marketing, with its own workflows, stakeholders and tools. Select a rotation to see what it involved and what I learned."
+          intro="Each rotation covered a different part of marketing, with its own workflows, stakeholders and tools. Select a rotation to see what it involved, including its high, its low and what I learned."
         />
 
         <div className="relative mt-14">
