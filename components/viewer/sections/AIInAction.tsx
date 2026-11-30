@@ -44,7 +44,8 @@ export function Pipeline({ steps, small }: { steps: string[]; small?: boolean })
 function BeforeAfter({ initiative }: { initiative: AiInitiative }) {
   const [state, setState] = useState<"before" | "after">("before");
   const current = initiative[state];
-  const other = initiative[state === "before" ? "after" : "before"];
+  // Only claim a reduction when the workflows genuinely compare like for like.
+  const reduced = initiative.after.steps.length > 0 && initiative.after.steps.length < initiative.before.steps.length;
   const metrics = current.metrics.filter((m) => m.label.trim());
   return (
     <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4 sm:p-5">
@@ -58,9 +59,11 @@ function BeforeAfter({ initiative }: { initiative: AiInitiative }) {
           onChange={setState}
           ariaLabel="Before or after"
         />
-        <span className="text-xs text-ink-500">
-          {initiative.before.steps.length} steps → {initiative.after.steps.length} steps
-        </span>
+        {reduced && (
+          <span className="text-xs text-ink-500">
+            {initiative.before.steps.length} steps → {initiative.after.steps.length} steps
+          </span>
+        )}
       </div>
       <AnimatePresence mode="wait">
         <motion.div
@@ -93,9 +96,9 @@ function BeforeAfter({ initiative }: { initiative: AiInitiative }) {
               ))}
             </div>
           )}
-          {other.steps.length > 0 && current.steps.length > 0 && state === "after" && (
+          {reduced && state === "after" && (
             <p className="mt-3 text-xs text-ink-500">
-              Manual steps removed: {Math.max(initiative.before.steps.length - initiative.after.steps.length, 0)}
+              Manual steps removed: {initiative.before.steps.length - initiative.after.steps.length}
             </p>
           )}
         </motion.div>
@@ -200,8 +203,8 @@ export function AIInAction({ part }: { part?: boolean }) {
       id="ai"
       part={part}
       eyebrow="AI in Action"
-      title="Where AI changed how the work gets done."
-      intro="Each initiative shows the workflow before and after, what I personally built, and an honest status: Idea → Prototype → Pilot → In production."
+      title="Where I'm applying AI."
+      intro="Each initiative separates what I worked on from what I explored, with an honest status: Idea → Prototype → Pilot → In production."
     >
       <div className="mt-10 space-y-6">
         {content.aiInitiatives.map((init) => (

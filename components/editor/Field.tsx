@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import type { z } from "zod";
 import { ChevronDown, ChevronUp, Copy, ImagePlus, Plus, Trash2, Upload, X } from "lucide-react";
 import type { Content } from "@/lib/content/schema";
-import { LEVEL } from "@/lib/content/helpers";
 import { cn, titleCase } from "@/lib/utils";
 import {
   defaultFor,
@@ -12,7 +11,6 @@ import {
   humanize,
   itemTitle,
   optionsOf,
-  recordValueOf,
   shapeOf,
   singular,
   typeName,
@@ -241,42 +239,6 @@ function RotationChecks({ value, onChange, doc }: { value: string[]; onChange: (
   );
 }
 
-function LevelsField({
-  value,
-  onChange,
-  doc,
-  options,
-}: {
-  value: Record<string, string>;
-  onChange: (v: Record<string, string>) => void;
-  doc: Content;
-  options: string[];
-}) {
-  const current = value ?? {};
-  return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-      {doc.rotations.map((r, i) => (
-        <label key={r.id} className="block">
-          <span className="text-[11px] text-ink-500">
-            R{i + 1} · {r.teamName || r.id}
-          </span>
-          <select
-            className={cn(inputCls, "mt-1")}
-            value={current[r.id] ?? "none"}
-            onChange={(e) => onChange({ ...current, [r.id]: e.target.value })}
-          >
-            {options.map((o) => (
-              <option key={o} value={o}>
-                {LEVEL[o as keyof typeof LEVEL]?.label ?? humanize(o)}
-              </option>
-            ))}
-          </select>
-        </label>
-      ))}
-    </div>
-  );
-}
-
 /* ── Composite widgets ───────────────────────────────────────────────────── */
 
 function ObjectFields({ u, value, onChange, doc, idPrefix }: { u: Unwrapped; value: unknown; onChange: (v: unknown) => void; doc: Content; idPrefix?: string }) {
@@ -289,7 +251,7 @@ function ObjectFields({ u, value, onChange, doc, idPrefix }: { u: Unwrapped; val
         if (cu.meta.widget === "hidden") return null;
         const t = typeName(cu.inner);
         const wide =
-          cu.meta.multiline || ["ZodArray", "ZodObject", "ZodRecord"].includes(t) || cu.meta.widget === "image";
+          cu.meta.multiline || ["ZodArray", "ZodObject"].includes(t) || cu.meta.widget === "image";
         return (
           <div key={key} className={cn(wide && "sm:col-span-2")}>
             <Field schema={child} value={obj[key]} onChange={(v) => onChange({ ...obj, [key]: v })} name={key} doc={doc} idPrefix={idPrefix} />
@@ -435,14 +397,6 @@ export function Field(props: FieldProps) {
       );
     }
     return <ObjectList u={u} value={value} onChange={onChange} name={name} doc={doc} idPrefix={idPrefix} label={label} help={meta.help} />;
-  }
-
-  if (t === "ZodRecord" && meta.widget === "levels") {
-    return (
-      <Wrap label={label} help={meta.help} bare={bare}>
-        <LevelsField value={(value ?? {}) as Record<string, string>} onChange={onChange} doc={doc} options={optionsOf(unwrap(recordValueOf(u.inner)).inner)} />
-      </Wrap>
-    );
   }
 
   if (t === "ZodBoolean") {

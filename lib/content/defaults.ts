@@ -40,7 +40,7 @@ export const DEFAULT_CONTENT: Content = {
       "Amplitude dashboards and enablement",
       "Google Ads campaign execution",
       "Reporting automation with Python and APIs",
-      "Applying AI (Siemens GPT) to marketing workflows",
+      "Building Siemens GPT bots for marketing use cases",
       "Explaining technical concepts in plain language",
     ],
     photoUrl: "/images/saandeep-boda.jpg",
@@ -88,11 +88,11 @@ export const DEFAULT_CONTENT: Content = {
         "Implemented a quarterly reporting framework for the paid search programs, and consolidated 20+ Amplitude reports into two dashboards (paid search and organic)",
         "Created Responsive Display Ads for SD11 – Enterprise BOM Management and supported SD21 – Application Lifecycle Management campaigns",
         "Started a Google Ads API script to generate quarterly report visuals automatically",
-        "Built a Siemens GPT bot for SEO/GEO research and explored a connected-bot approach in Hydra",
+        "Worked on a Siemens GPT bot for SEO/GEO research and explored a connected-bot approach in Hydra",
       ],
       technologies: ["Google Ads", "Google Ads API", "Amplitude", "Looker", "Dragon Metrics", "SEMrush", "Siemens GPT", "Hydra"],
       learnings: [
-        "Analytics and AI are powerful even in a non-technical team: they can automate work and make it more efficient.",
+        "Analytics and AI are powerful in a non-technical team: they can help automate work or improve efficiency.",
         "Niche campaigns need a different definition of success: relevant engagement and qualified clicks, not just traffic volume.",
       ],
       rank: 2,
@@ -332,26 +332,6 @@ export const DEFAULT_CONTENT: Content = {
     },
   ],
 
-
-  learning: [
-    {
-      id: "domain-core",
-      title: "Core capabilities",
-      description: "What I built across the three rotations.",
-      isSample: true,
-      capabilities: [
-        { name: "Product analytics (Amplitude)", levels: { [R1]: "applied", [R2]: "applied", [R3]: "practiced" }, evidence: "" },
-        { name: "Marketing mix modelling and ROAS", levels: { [R1]: "practiced", [R2]: "none", [R3]: "none" }, evidence: "" },
-        { name: "Search engine marketing (Google Ads)", levels: { [R1]: "none", [R2]: "practiced", [R3]: "introduced" }, evidence: "" },
-        { name: "Field marketing execution", levels: { [R1]: "none", [R2]: "introduced", [R3]: "practiced" }, evidence: "" },
-        { name: "Reporting automation (Python, APIs, Power BI)", levels: { [R1]: "introduced", [R2]: "practiced", [R3]: "applied" }, evidence: "" },
-        { name: "Applying AI to marketing workflows", levels: { [R1]: "introduced", [R2]: "practiced", [R3]: "practiced" }, evidence: "" },
-        { name: "Training and enabling others", levels: { [R1]: "practiced", [R2]: "practiced", [R3]: "applied" }, evidence: "" },
-        { name: "Explaining technical concepts to non-technical teams", levels: { [R1]: "introduced", [R2]: "practiced", [R3]: "applied" }, evidence: "" },
-      ],
-    },
-  ],
-
   moments: [
     {
       type: "high",
@@ -442,31 +422,30 @@ export const DEFAULT_CONTENT: Content = {
   aiInitiatives: [
     {
       id: "ai-seo-geo-bots",
-      title: "Siemens GPT Bots for SEO and GEO Research",
+      title: "Siemens GPT Bot for SEO and GEO Research",
       status: "prototype",
       isSample: false,
       rotationId: R2,
-      existingWorkflow:
-        "SEO and GEO research for each solution domain, supported by existing AEO/GEO bots and tools such as SEMrush and Dragon Metrics.",
+      existingWorkflow: "SEO and GEO research for each solution domain, supported by a set of existing AEO/GEO bots.",
       friction:
         "The existing bots had gaps, and it was not clear which use cases would be both valuable and feasible for marketers.",
-      opportunity:
-        "Use Siemens GPT bots, and then Hydra connected to Solution Map Manager, to support solution-specific research, with multiple bots working together.",
-      architecture: ["Solution Map Manager", "Hydra", "Connected Siemens GPT bots", "SEO / GEO research for marketers"],
-      technologies: ["Siemens GPT", "Hydra", "Solution Map Manager", "SEMrush", "Dragon Metrics"],
+      opportunity: "Use a Siemens GPT bot to support solution-specific SEO and GEO research for marketers.",
+      architecture: ["Siemens GPT", "Bot for one solution domain", "SEO / GEO research support"],
+      technologies: ["Siemens GPT", "Hydra (explored)"],
       implemented:
-        "Built a Siemens GPT bot for one solution domain, identified gaps in the existing bot setup, then explored moving the approach into Hydra and connecting multiple bots.",
+        "Worked on creating a Siemens GPT bot for one solution domain [which domain?], learning how such bots are structured, tested and evaluated, and identified gaps in the existing bot setup.",
       results:
-        "Exploratory work that evolved from a single-domain bot to a more scalable Hydra-based approach. Rated Exceeds Expectations; the rotation manager noted it “demonstrates curiosity, technical aptitude, and a willingness to explore innovative solutions.”",
-      nextOpportunity: "Connected bots in Hydra that support research across solution domains.",
+        "Exploratory work that started with a bot for one solution domain and is evolving toward a more scalable approach in Hydra. Rated Exceeds Expectations; the rotation manager noted it “demonstrates curiosity, technical aptitude, and a willingness to explore innovative solutions.”",
+      nextOpportunity:
+        "Explore connecting multiple bots in Hydra, which links to Solution Map Manager, so research can scale across solution domains.",
       before: {
-        title: "Single solution-domain bot",
-        steps: ["Bot built for one solution domain", "Tested and evaluated for that domain only"],
+        title: "Existing AEO/GEO bots",
+        steps: ["SEO/GEO research with the existing AEO/GEO bots", "Gaps identified in the current setup"],
         metrics: [],
       },
       after: {
-        title: "Hydra with Solution Map Manager",
-        steps: ["Hydra draws solution context from Solution Map Manager", "Multiple bots connect to support research", "Designed to scale across solution domains"],
+        title: "Solution-domain bot (prototype)",
+        steps: ["Siemens GPT bot for one solution domain [which domain?]", "Structured, tested and evaluated for practical use"],
         metrics: [],
       },
     },
@@ -477,7 +456,7 @@ export const DEFAULT_CONTENT: Content = {
       { label: "The numbers", description: "Where marketing performance is analysed — Data Analytics & Automation.", rotationIds: [R1] },
       { label: "Online execution", description: "How campaigns run online — Search Engine Marketing.", rotationIds: [R2] },
       { label: "Field execution", description: "How marketing is executed in the field — Global Field Execution, EMEA.", rotationIds: [R3] },
-      { label: "Analytics & AI", description: "The thread across all three: using data and AI to help each team work better.", rotationIds: [R1, R2, R3] },
+      { label: "Analytics & AI", description: "Analytics in every rotation, with AI starting in SEM: using data to help each team work better.", rotationIds: [R1, R2, R3] },
     ],
     insight:
       "Having worked at three stages of the same workflow, I keep asking a bigger question: how can analytics and AI help each of these teams, and the hand-offs between them, work better?",
@@ -505,8 +484,8 @@ export const DEFAULT_CONTENT: Content = {
       },
       {
         title: "AI and Automation",
-        description: "Identify repetitive work and apply AI and automation to remove it.",
-        evidence: "Siemens GPT SEO/GEO bots; Google Ads API reporting script; Siemens GPT trainer",
+        description: "Identify repetitive work and automate it, using AI where it fits.",
+        evidence: "QBR slide generator and Google Ads API reporting script (automation); Siemens GPT bot and trainer cohort (AI)",
       },
       {
         title: "Technical-to-Business Translation",

@@ -38,11 +38,6 @@
   --color-r2: #199e70;
   --color-r3: #c98500;
 
-  /* Capability level (ordinal one-hue ramp, validated) */
-  --color-level-1: #1c5cab;
-  --color-level-2: #3987e5;
-  --color-level-3: #86b6ef;
-
   /* Status (fixed, never themed) */
   --color-good: #0ca30c;
   --color-warning: #fab219;

@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, FileText, Quote } from "lucide-react";
 import { useContent } from "../ContentContext";
 import { RotationBadge } from "../ProjectBits";
 import { Badge } from "@/components/ui/Badge";
-import { Block, Label } from "@/components/ui/SectionHeading";
+import { Label } from "@/components/ui/SectionHeading";
 import { Paragraphs, Text } from "@/components/ui/Text";
 import { hasText, reviewFor, rotationColor } from "@/lib/content/helpers";
 import type { Review } from "@/lib/content/schema";
@@ -77,29 +77,20 @@ export function ReviewCard({ review, index }: { review: Review; index: number })
   );
 }
 
-export function Performance({ part }: { part?: boolean }) {
+export function ReviewGrid() {
   const content = useContent();
-
   return (
-    <Block id="performance" part={part}
-          eyebrow="Performance & feedback"
-          title="Final reviews, in each team's own words."
-          intro="Each rotation closed with a formal review. Ratings are shown on their original scale, alongside the feedback and the work that supports it."
-        >
-
-        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {content.rotations.map((r, i) => {
-            const review = reviewFor(content, r.id);
-            return review ? (
-              <ReviewCard key={r.id} review={review} index={i} />
-            ) : (
-              <div key={r.id} className="card flex items-center justify-center p-6 text-sm text-ink-500">
-                No review recorded for rotation {i + 1} yet.
-              </div>
-            );
-          })}
-        </div>
-
-      </Block>
+    <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      {content.rotations.map((r, i) => {
+        const review = reviewFor(content, r.id);
+        return review ? (
+          <ReviewCard key={r.id} review={review} index={i} />
+        ) : (
+          <div key={r.id} className="card flex items-center justify-center p-6 text-sm text-ink-500">
+            No review recorded for rotation {i + 1} yet.
+          </div>
+        );
+      })}
+    </div>
   );
 }

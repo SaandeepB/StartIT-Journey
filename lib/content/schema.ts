@@ -14,7 +14,6 @@ export type Widget =
   | "rotations"
   | "project"
   | "month"
-  | "levels"
   | "readonly"
   | "hidden";
 
@@ -73,9 +72,6 @@ export const ProjectStatusEnum = z.enum([
   "prototype",
   "proposed",
 ]);
-
-export const LevelEnum = z.enum(["none", "introduced", "practiced", "applied"]);
-export type Level = z.infer<typeof LevelEnum>;
 
 export const MomentTypeEnum = z.enum(["high", "low", "turning"]);
 
@@ -177,31 +173,6 @@ export const ReviewSchema = z.object({
   supportingExamples: strList("Examples of work that support the feedback"),
 });
 export type Review = z.infer<typeof ReviewSchema>;
-
-/* ── Learning curve ──────────────────────────────────────────────────────── */
-
-export const CapabilitySchema = z.object({
-  name: text(),
-  levels: meta(z.record(z.string(), LevelEnum).default({}), {
-    widget: "levels",
-    label: "Level by rotation",
-    help: "Introduced = first exposure · Practiced = used with guidance · Applied = used independently",
-  }),
-  evidence: text("Optional: a project or example that evidences the level"),
-});
-export type Capability = z.infer<typeof CapabilitySchema>;
-
-export const LearningDomainSchema = z.object({
-  id: id(),
-  title: text(),
-  description: text(),
-  isSample: meta(z.boolean().default(false), {
-    label: "Sample levels",
-    help: "Shows a “sample progression” note until you have set your real levels",
-  }),
-  capabilities: z.array(CapabilitySchema).default([]),
-});
-export type LearningDomain = z.infer<typeof LearningDomainSchema>;
 
 /* ── Highs, lows, turning points ─────────────────────────────────────────── */
 
@@ -363,7 +334,6 @@ export const ContentSchema = z.object({
   rotations: z.array(RotationSchema).default([]),
   projects: z.array(ProjectSchema).default([]),
   performance: z.array(ReviewSchema).default([]),
-  learning: z.array(LearningDomainSchema).default([]),
   moments: z.array(MomentSchema).default([]),
   beyond: z.array(BeyondSchema).default([]),
   aiInitiatives: z.array(AiInitiativeSchema).default([]),
@@ -392,7 +362,6 @@ export const EDITOR_SECTIONS: {
   { group: "03 Projects & Impact", key: "projects", title: "Projects", description: "Case studies organised by rotation. The most important section." },
   { group: "03 Projects & Impact", key: "aiInitiatives", title: "AI initiatives", description: "Before/after workflows, what you built, status and next steps." },
   { group: "04 Growth & Feedback", key: "performance", title: "Performance reviews", description: "Final ratings, scales, manager feedback and supporting evidence." },
-  { group: "04 Growth & Feedback", key: "learning", title: "Learning curve", description: "Capabilities and the level reached in each rotation." },
   { group: "05 What's Next", key: "connectingDots", title: "Connecting the dots", description: "The strategic synthesis across rotations." },
   { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Role title, positioning, pillars and closing message." },
   { group: "Other", key: "executiveSummary", title: "Executive summary", description: "The one-page version for leadership (/summary)." },
