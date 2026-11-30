@@ -366,61 +366,6 @@ export const DEFAULT_CONTENT: Content = {
     },
   ],
 
-  moments: [
-    {
-      type: "high",
-      isSample: false,
-      title: "Training the Analytics & Insights team on Amplitude",
-      rotationId: R1,
-      description:
-        "After rebuilding the Amplitude dashboards, I ran a training session for the Analytics & Insights team. Seeing them gain confidence in using Amplitude and the dashboards made the work feel complete.",
-      lesson: "",
-    },
-    {
-      type: "low",
-      isSample: false,
-      title: "Not meeting the team in person",
-      rotationId: R1,
-      description: "I worked with the team remotely and, to date, haven't met any of them in person.",
-      lesson: "[How you built working relationships remotely.]",
-    },
-    {
-      type: "high",
-      isSample: false,
-      title: "A complete 180 from analytics",
-      rotationId: R2,
-      description:
-        "Coming from an analytics background, SEM was a completely different world. I learned what the team does, and by the end of the rotation I was handling some responsibilities of my own with limited hand-holding.",
-      lesson: "",
-    },
-    {
-      type: "low",
-      isSample: false,
-      title: "Niche solution domains with little search demand",
-      rotationId: R2,
-      description:
-        "SD11 and SD21 are highly specialised, so search demand and keyword volume were limited. It took careful thought about campaign structure, targeting and what performance to expect.",
-      lesson: "Success in niche campaigns shows up as relevant engagement and qualified clicks, not just traffic volume.",
-    },
-    {
-      type: "high",
-      isSample: false,
-      title: "Seeing the whole marketing workflow",
-      rotationId: R3,
-      description:
-        "Field execution was the furthest from analytics, but it filled in an important piece. I started in the back end, where the numbers are analysed; moved to SEM, which runs online execution; and ended in field execution. I now understand the marketing workflow end to end, and where my analytics and AI skills can support each team better.",
-      lesson: "",
-    },
-    {
-      type: "low",
-      isSample: false,
-      title: "The Italian dream that was short-lived",
-      rotationId: R3,
-      description: "Working with the EMEA zone came with the hope of going to Italy. Visa constraints meant I couldn't go.",
-      lesson: "",
-    },
-  ],
-
   beyond: [
     {
       kind: "activity",
@@ -525,35 +470,6 @@ export const DEFAULT_CONTENT: Content = {
         title: "Technical-to-Business Translation",
         description: "Explain data and AI in plain language so teams adopt it.",
         evidence: "Amplitude training for another team; Global Field Execution lesson",
-      },
-    ],
-    roadmap: [
-      {
-        label: "First 30 days",
-        title: "Understand and map",
-        items: [
-          "Understand leadership priorities and current pain points",
-          "Map the key marketing and reporting workflows end to end",
-          "Identify systems, data sources and dependencies",
-        ],
-      },
-      {
-        label: "Next 60 days",
-        title: "Prioritise and prototype",
-        items: [
-          "Prioritise opportunities by value and feasibility",
-          "Develop solution concepts with the teams involved",
-          "Validate feasibility and build focused prototypes",
-        ],
-      },
-      {
-        label: "Next 90 days",
-        title: "Implement and scale",
-        items: [
-          "Implement selected improvements with clear owners",
-          "Measure impact against the baseline",
-          "Document reusable solutions and establish a scalable roadmap",
-        ],
       },
     ],
     closingStatement:

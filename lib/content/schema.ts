@@ -77,8 +77,6 @@ export const ProjectStatusEnum = z.enum([
 export const LevelEnum = z.enum(["none", "introduced", "practiced", "applied"]);
 export type Level = z.infer<typeof LevelEnum>;
 
-export const MomentTypeEnum = z.enum(["high", "low", "turning"]);
-
 export const AiStatusEnum = z.enum(["idea", "prototype", "pilot", "production"]);
 export type AiStatus = z.infer<typeof AiStatusEnum>;
 
@@ -221,20 +219,6 @@ export const LearningDomainSchema = z.object({
 });
 export type LearningDomain = z.infer<typeof LearningDomainSchema>;
 
-/* ── Highs, lows, turning points ─────────────────────────────────────────── */
-
-export const MomentSchema = z.object({
-  type: MomentTypeEnum.default("high"),
-  isSample: meta(z.boolean().default(false), {
-    label: "Sample content",
-    help: "Sample items display a “replace me” badge until you turn this off",
-  }),
-  title: text(),
-  rotationId: rotationRef("Optional"),
-  description: longText("What happened — keep it specific and honest"),
-  lesson: longText("What you learned or how you adapted", 3),
-});
-export type Moment = z.infer<typeof MomentSchema>;
 
 /* ── Beyond the rotations ────────────────────────────────────────────────── */
 
@@ -314,17 +298,10 @@ export const PillarSchema = z.object({
   evidence: text("Which rotation or project demonstrates this"),
 });
 
-export const RoadmapPhaseSchema = z.object({
-  label: text("e.g. First 30 days"),
-  title: text("Short theme for the phase"),
-  items: strList("Concrete activities"),
-});
-
 export const ProposedRoleSchema = z.object({
   roleTitle: text("Working title — can be refined with leadership"),
   positioning: text("One line on what the role connects"),
   pillars: z.array(PillarSchema).default([]),
-  roadmap: z.array(RoadmapPhaseSchema).default([]),
   closingStatement: longText("", 4),
   asks: strList("What you need from leadership to make this real (optional)"),
 });
@@ -390,7 +367,6 @@ export const ContentSchema = z.object({
   performance: z.array(ReviewSchema).default([]),
   feedbackThemes: z.array(FeedbackThemeSchema).default([]),
   learning: z.array(LearningDomainSchema).default([]),
-  moments: z.array(MomentSchema).default([]),
   beyond: z.array(BeyondSchema).default([]),
   aiInitiatives: z.array(AiInitiativeSchema).default([]),
   connectingDots: ConnectingDotsSchema,
@@ -413,7 +389,6 @@ export const EDITOR_SECTIONS: {
 }[] = [
   { group: "01 Introduction", key: "profile", title: "Profile & introduction", description: "Name, program, headline, narrative, key capabilities and photo." },
   { group: "02 The Journey", key: "rotations", title: "Rotations", description: "The three teams: dates, people, responsibilities, tools, learnings and your ranking." },
-  { group: "02 The Journey", key: "moments", title: "Highs, lows & turning points", description: "Shown inside each rotation. Pick the rotation each moment belongs to." },
   { group: "02 The Journey", key: "beyond", title: "Beyond the rotations", description: "Roles outside your rotations and memories worth sharing, with photos." },
   { group: "03 Projects & Impact", key: "projects", title: "Projects", description: "Case studies organised by rotation. The most important section." },
   { group: "03 Projects & Impact", key: "aiInitiatives", title: "AI initiatives", description: "Before/after workflows, what you built, status and next steps." },
@@ -421,7 +396,7 @@ export const EDITOR_SECTIONS: {
   { group: "04 Growth & Feedback", key: "feedbackThemes", title: "Feedback themes", description: "Recurring strengths, improvements and development areas." },
   { group: "04 Growth & Feedback", key: "learning", title: "Learning curve", description: "Capabilities and the level reached in each rotation." },
   { group: "05 What's Next", key: "connectingDots", title: "Connecting the dots", description: "The strategic synthesis across rotations." },
-  { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Pillars, 30-60-90 roadmap and closing message." },
+  { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Role title, positioning, pillars and closing message." },
   { group: "Other", key: "executiveSummary", title: "Executive summary", description: "The one-page version for leadership (/summary)." },
   { group: "Other", key: "settings", title: "Settings", description: "Placeholder highlighting and sample badges." },
 ];

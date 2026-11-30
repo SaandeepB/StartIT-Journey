@@ -3,7 +3,6 @@ import type {
   Capability,
   Content,
   Level,
-  Moment,
   Ownership,
   Project,
   Review,
@@ -83,12 +82,6 @@ export const AI_STATUS: Record<AiStatus, { label: string; description: string }>
   production: { label: "In production", description: "Relied on in day-to-day work" },
 };
 
-export const MOMENT_TYPE = {
-  high: { label: "Highs", singular: "High", intro: "Work I am proud of and moments that mattered." },
-  low: { label: "Lows & lessons", singular: "Low", intro: "What did not go to plan, and how I adapted." },
-  turning: { label: "Turning points", singular: "Turning point", intro: "Moments that changed how I think about the work." },
-} as const;
-
 export const THEME_TYPE = {
   strength: { label: "Consistent strengths", short: "Strength" },
   improved: { label: "Skills that improved", short: "Improved" },
@@ -141,10 +134,6 @@ export function summaryStats(content: Content) {
     beyond: content.beyond.filter((b) => b.kind === "activity" && !b.isSample).length,
     duration: content.profile.totalDurationLabel,
   };
-}
-
-export function momentsFor(content: Content, rotationId: string): Moment[] {
-  return content.moments.filter((m) => m.rotationId === rotationId);
 }
 
 export function featuredProjects(content: Content): Project[] {

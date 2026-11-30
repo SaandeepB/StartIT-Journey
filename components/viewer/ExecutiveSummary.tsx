@@ -200,19 +200,6 @@ export function ExecutiveSummary({ content }: { content: Content }) {
                   </li>
                 ))}
               </ol>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {proposedRole.roadmap.map((phase, i) => (
-                  <div key={i} className="card p-4">
-                    <div className="eyebrow"><Text>{phase.label}</Text></div>
-                    <div className="mt-1 text-sm font-medium text-white"><Text>{phase.title}</Text></div>
-                    <ul className="mt-2 space-y-1 text-xs text-ink-300">
-                      {phase.items.map((it, j) => (
-                        <li key={j}>· <Text>{it}</Text></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
             </section>
 
             <section className="mt-10 print-avoid">

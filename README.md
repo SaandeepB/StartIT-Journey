@@ -81,11 +81,10 @@ from the content schema, so every field in every section is editable:
 | Performance reviews | rating, scale, numeric value, category, manager feedback, strengths, development areas, examples |
 | Feedback themes | recurring strengths / improvements / development areas and which rotations they appeared in |
 | Learning curve | capabilities per domain with the level reached in each rotation |
-| Highs, lows & turning points | moments, with the lesson or adaptation — shown inside the rotation they belong to |
 | Beyond the rotations | roles outside the rotations and memories, with photos |
 | AI initiatives | the 8-part structure plus before/after workflows and status |
 | Connecting the dots | pillars, insight, synthesis, cross-boundary opportunities |
-| Proposed role | title, positioning, pillars, 30-60-90 roadmap, closing message |
+| Proposed role | title, positioning, pillars, closing message |
 | Executive summary | headline, summary, highlights |
 | Settings | placeholder highlighting, sample badges, empty-metric display |
 
@@ -95,7 +94,7 @@ How it works:
 - **Placeholders** are any `[bracketed text]`. They are outlined in amber on the live site
   until replaced, and the editor sidebar counts how many remain per section. Turn off
   *Settings → Highlight placeholders* before presenting if some are intentionally blank.
-- **Sample content** (illustrative projects, tools, moments, AI initiatives) carries a
+- **Sample content** (illustrative projects, learning levels, AI initiatives) carries a
   *Sample* badge until you untick “Sample content” on the item or delete it.
 - **Metrics** have a label and a value. Leave the value blank until you can verify it; the
   site shows “To be measured” rather than inventing a number.
