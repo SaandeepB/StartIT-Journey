@@ -414,7 +414,7 @@ export const DEFAULT_CONTENT: Content = {
       title: "Trainer — Siemens GPT",
       context: "Alongside the rotations",
       description:
-        "After AiM Level 0, a course showcasing what Siemens GPT can do, qualified employees were invited to sign up as trainers. I was accepted into the trainer cohort.",
+        "AiM Level 0, a course showcasing what Siemens GPT can do, included a sign-up link for anyone interested in becoming a trainer. I signed up and was accepted into the trainer cohort.",
       images: [],
     },
     {
@@ -431,7 +431,7 @@ export const DEFAULT_CONTENT: Content = {
       title: "Leadership tours of the Solution Center",
       context: "Realize LIVE 2026",
       description:
-        "Two Solution Center tours for leadership at Realize LIVE 2026: one with [Mark — confirm full name], Scott and Stacey, and another with Timo Nentwich, which came with a really funny story. [Tell the story in two or three sentences.]",
+        "Two Solution Center tours for leadership at Realize LIVE 2026: one with Mark Bulger, Mark Strobel, Scott and Stacey, and another with Timo Nentwich, which came with a really funny story.",
       images: [
         { url: "/images/realize-live-2026-timo-nentwich.jpg", caption: "With Timo Nentwich at Realize LIVE 2026" },
         { url: "/images/realize-live-2026.jpg", caption: "At Realize LIVE 2026" },
