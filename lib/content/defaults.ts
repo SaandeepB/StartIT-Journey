@@ -34,13 +34,13 @@ export const DEFAULT_CONTENT: Content = {
     themeSubtitle:
       "18 Months. 3 Rotations. Multiple Perspectives. One Connected Vision.",
     narrative:
-      "Over 18 months in the Start IT Program I rotated through three teams, each at a different stage of the marketing workflow. In Data Analytics & Automation I worked where the numbers are analysed: laying the groundwork for a marketing mix model, rebuilding the team's Amplitude dashboards and managing its request queue. In Search Engine Marketing I learned how campaigns are executed online, a complete change from analytics, and built the team's quarterly reporting framework. In Global Field Execution for the EMEA zone I saw how marketing is executed in the field, and used AI to automate the manual entry of the team's numbers into their quarterly (QBR) reporting template. Together they gave me an end-to-end view of how marketing works, and a clear picture of where analytics and AI can help each team work better.",
+      "Over 18 months in the Start IT Program I rotated through three teams, each at a different stage of the marketing workflow. In Data Analytics & Automation I worked where the numbers are analysed: laying the groundwork for a marketing mix model, rebuilding the team's Amplitude dashboards and managing its request queue. In Search Engine Marketing I learned how campaigns are executed online, a complete change from analytics, and built the team's quarterly reporting framework. In Global Field Execution for the EMEA zone I saw how marketing is executed in the field, and used AI to build a tool that automates the manual entry of the team's numbers into their quarterly (QBR) reporting template. Together they gave me an end-to-end view of how marketing works, and a clear picture of where analytics and AI can help each team work better.",
     keyCapabilities: [
       "Marketing analytics: MMM, ROAS and campaign reporting",
       "Amplitude dashboards and enablement",
       "Google Ads campaign execution",
-      "Reporting automation with Python and APIs",
-      "Building Siemens GPT bots and using AI to automate manual reporting",
+      "Reporting automation with Python, R and APIs",
+      "Using AI to build reporting automation, and building Siemens GPT bots",
       "Explaining technical concepts in plain language",
     ],
     photoUrl: "/images/saandeep-boda.jpg",
@@ -86,13 +86,13 @@ export const DEFAULT_CONTENT: Content = {
       summary:
         "Online marketing execution: paid search and SEO. Coming from analytics, this was a complete 180, and it coincided with AI taking off at Siemens: Siemens GPT was in use, Hydra was released, and the team was starting to shift focus to refining pages for how they show up in AEO and GEO analysis. My three objectives were a structured reporting framework for SEM, running Google Ads campaigns for solution domains, and exploring Siemens GPT bots for SEO and GEO research.",
       responsibilities: [
-        "Implemented a quarterly reporting framework for the paid search programs, consolidating 20+ Amplitude reports into two dashboards (paid search and organic)",
-        "Merged the separate Amplitude dashboard for each solution domain / digital thread into one, classifying campaigns by the UTM / campaign term entered when each campaign is run",
-        "Built a Google Ads API script to generate the visuals for quarterly Google Ads reports",
+        "Implemented a quarterly reporting framework for the paid search programs",
+        "Consolidated 20+ Amplitude reports into two dashboards: a paid search dashboard that merges the separate dashboard for each solution domain / digital thread, classifying campaigns by the UTM / campaign term entered when each campaign is run, and a new organic search dashboard",
+        "Used AI to build an R script that pulls Google Ads data through the API and generates the visuals for quarterly Google Ads reports",
         "Helped manage SD11 – Enterprise BOM Management and SD21 – Application Lifecycle Management, two domains made difficult by low search volume",
         "Worked on a Siemens GPT bot for SEO/GEO research and explored a connected-bot approach in Hydra",
       ],
-      technologies: ["Google Ads", "Google Ads API", "Amplitude", "Looker", "Dragon Metrics", "SEMrush", "Siemens GPT", "Hydra"],
+      technologies: ["Google Ads", "Google Ads API", "R", "Amplitude", "Looker", "Dragon Metrics", "SEMrush", "Siemens GPT", "Hydra"],
       learnings: [
         "Analytics and AI are powerful in a non-technical team: they can help automate work or improve efficiency.",
         "Niche campaigns need a different definition of success: relevant engagement and qualified clicks, not just traffic volume.",
@@ -112,11 +112,11 @@ export const DEFAULT_CONTENT: Content = {
       summary:
         "Field marketing execution for the EMEA zone, the furthest point from analytics and the last piece of the marketing workflow. My focus has been using AI to reduce the team's manual work, starting with quarterly reporting.",
       responsibilities: [
-        "Used AI to automate quarterly report entry: a generator fills the QBR Engagement metrics slide from the GSCS Demand Dashboard (Power BI) in about 20 seconds per deck",
+        "Used AI to build a generator that automates quarterly report entry: it fills the QBR Engagement metrics slide from the GSCS Demand Dashboard (Power BI, plus one number from a Salesforce dashboard) in about 20 seconds per deck",
         "Working on other Hydra use cases to help the team adopt AI; the generator is modular so it can move into Hydra once Hydra supports Power BI integration",
         "Getting hands-on field execution experience in the Italy region with my mentor Sonia, looking at how Strategy on a Page and Program on a Page are done for some accounts",
       ],
-      technologies: ["Python", "Power BI", "Excel", "PowerPoint", "Hydra"],
+      technologies: ["Python", "Power BI CLI", "Salesforce", "Excel", "PowerPoint", "Hydra"],
       learnings: ["Explaining technical jargon to non-technical colleagues."],
       rank: 3,
       rankReason:
@@ -136,23 +136,23 @@ export const DEFAULT_CONTENT: Content = {
       featured: true,
       isSample: false,
       businessContext:
-        "Markets build an FY27 Business Needs QBR deck. Its Engagement metrics slide draws on the GSCS Demand Dashboard (Build Your Own MPI) in Power BI.",
+        "Markets build an FY27 Business Needs QBR deck. Its Engagement metrics slide draws on the GSCS Demand Dashboard (Build Your Own MPI) in Power BI, with one number from a Salesforce dashboard.",
       problemStatement:
         "Quarterly report numbers were entered by hand: every individual filled in the template for each country or region and for each industry of focus.",
       whyItMattered:
-        "QBR decks need numbers that match the dashboard exactly, for every market, without extra effort or extra Power BI access for the people preparing them.",
+        "QBR decks need numbers that match the source dashboards exactly, for every market, without extra effort or extra Power BI access for the people preparing them.",
       myRole:
         "I built the tool on my own initiative and run the generator for the team today.",
       approach:
-        "The tool applies the same filters as the dashboard (time, geography, account and opportunity profile, product, and ACV/TCV) and only reads from Power BI, so the numbers match. The team adds one row per market to a shared Excel file and sets Status to New; I run the generator and each row gets an Open deck link. Nothing to install and no extra Power BI permission on their side.",
-      tools: ["Python", "Power BI", "Excel", "PowerPoint"],
-      aiInvolvement: "I used AI to turn the manual entry into an automated process that fills the numbers into the quarterly reporting template.",
+        "The generator connects to the GSCS Demand Dashboard through the Power BI CLI and gives me an interface on my machine to apply each request's filters (time, geography, account and opportunity profile, product, and ACV/TCV), then download the slide into the deck. One number comes directly from a Salesforce dashboard. It only reads from these sources, so the numbers match. The team fills in their requirements in a shared Excel sheet, one row per market, and I generate the slides; each row gets an Open deck link. Nothing to install and no extra Power BI permission on their side.",
+      tools: ["AI coding assistant", "Python", "Power BI CLI", "Salesforce", "Excel", "PowerPoint"],
+      aiInvolvement: "I used AI to build the generator.",
       challenges:
         "Scaling beyond my own laptop is a governance question, not a technical one. Running it yourself needs Build permission on the dashboard's data model, which is limited even within the A&I team; self-installs need IT's approval; and a shared link through Microsoft dev tunnels was blocked by Zscaler.",
       solution:
         "A working generator, plus an overview of three rollout options: self-install (about 15 minutes per person, or a packaged version pending IT approval), an Azure App Service link (needs an Azure subscription, an app registration and a security review), or a Power BI page with the PowerPoint add-in (View access only, but the slide becomes a Power BI visual instead of editable text). It is built to be modular, so it can be ported into Hydra once Hydra supports Power BI integration.",
       businessImpact:
-        "A deck takes about 20 seconds (about a minute with a picture of the dashboard), with numbers that match the dashboard. The response from leadership: “I'm really excited about the innovation and initiative you've shown here… please keep bringing forward ideas like this. This is exactly the kind of innovative thinking and experimentation we want to encourage.” I was connected with a colleague to assess how it could be operationalised within data-security and Power BI permission requirements.",
+        "A deck takes about 20 seconds (about a minute with a picture of the dashboard), with numbers that match the source dashboards. The response from leadership: “I'm really excited about the innovation and initiative you've shown here… please keep bringing forward ideas like this. This is exactly the kind of innovative thinking and experimentation we want to encourage.” I was connected with a colleague to assess how it could be operationalised within data-security and Power BI permission requirements.",
       keyLearning:
         "Scaling something beyond a prototype means pairing the innovation with the right governance and a sustainable operating model.",
       metrics: [{ label: "Time per deck", value: "≈20 seconds", note: "≈1 minute including a picture of the dashboard" }],
@@ -234,13 +234,13 @@ export const DEFAULT_CONTENT: Content = {
       myRole:
         "I produced the Q1 reports by hand, then implemented the framework and the dashboards, working with Jesse, Jo and Anusha, and with Rachel on Google Ads.",
       approach:
-        "Learned the full quarterly reporting workflow, matched metrics to each program type with Anusha's feedback, and merged the per-domain dashboards into one, classifying campaigns by the UTM / campaign term entered when each campaign is run.",
+        "Learned the full quarterly reporting workflow, matched metrics to each program type with Anusha's feedback, merged the per-domain dashboards into one paid search dashboard that classifies campaigns by the UTM / campaign term entered when each campaign is run, and created a new organic search dashboard.",
       tools: ["Google Ads", "Google Ads API", "Amplitude", "Looker", "PowerPoint"],
       aiInvolvement: "",
       challenges:
         "Balancing standardisation with flexibility across campaign goals, keeping up with changes in how programs are structured, and working without Demandbase data in Amplitude.",
       solution:
-        "A quarterly reporting framework for paid search, plus two focused Amplitude dashboards: one for paid search and one for organic.",
+        "A quarterly reporting framework for paid search, plus two focused Amplitude dashboards: paid search (replacing the per-domain dashboards) and organic search.",
       businessImpact:
         "Rated Exceeds Expectations. The rotation manager called the dashboard work “of great help”.",
       keyLearning: "Reporting frameworks need to be accurate, and also easy for the team to use and maintain.",
@@ -261,12 +261,13 @@ export const DEFAULT_CONTENT: Content = {
         "For Q1 I completed the reporting by hand, which gave me a strong appreciation for the effort the visuals and summaries took every quarter.",
       whyItMattered:
         "Automating the visuals leaves more time to work out what happened during the quarter, instead of building the report.",
-      myRole: "I built the script as part of the SEM reporting framework.",
-      approach: "Connected directly to the Google Ads API to pull campaign data and generate the report visuals automatically.",
-      tools: ["Google Ads API", "[Language, e.g. Python]"],
-      aiInvolvement: "",
+      myRole: "I used AI to build the script in R, as part of the SEM reporting framework.",
+      approach:
+        "The script connects directly to the Google Ads API to pull campaign data and generate the report visuals. The written summaries come from an existing template that I modified.",
+      tools: ["R", "Google Ads API", "AI coding assistant"],
+      aiInvolvement: "I used AI to build the script. The summaries come from an existing template that I modified, not from AI.",
       challenges: "Not every campaign is measured the same way, so the visuals had to stay meaningful for each campaign's goal.",
-      solution: "An automated way to produce the quarterly report visuals from Google Ads data.",
+      solution: "An R script that produces the quarterly report visuals from Google Ads data.",
       businessImpact:
         "Reduced the time needed to generate visuals and summaries for the quarterly Google Ads reports. [Add a before/after time if you have one.]",
       keyLearning: "Completing Q1 by hand showed me the effort involved, and how much time automation could save the team.",
@@ -450,20 +451,20 @@ export const DEFAULT_CONTENT: Content = {
   aiInitiatives: [
     {
       id: "ai-qbr-reporting",
-      title: "QBR Slide Generator: Automating Quarterly Report Entry with AI",
+      title: "QBR Slide Generator, Built with AI",
       status: "prototype",
       isSample: false,
       rotationId: R3,
       existingWorkflow:
         "Every individual entered their numbers into the quarterly reporting template by hand, for each country or region and for each industry of focus.",
       friction: "The same manual entry was repeated by every person, for every country, region and industry of focus.",
-      opportunity: "Use AI to automate filling the numbers into the quarterly reporting template, straight from the GSCS Demand Dashboard.",
-      architecture: ["Shared Excel request list", "GSCS Demand Dashboard (Power BI)", "Generator", "Filled QBR template"],
-      technologies: ["[AI tool used]", "Python", "Power BI", "Excel", "PowerPoint"],
+      opportunity: "Use AI to build a tool that fills the numbers into the quarterly reporting template straight from the source dashboards.",
+      architecture: ["Shared Excel request list", "GSCS Demand Dashboard (Power BI CLI) + one Salesforce number", "Filter interface on my machine", "Slide downloaded into the QBR deck"],
+      technologies: ["AI coding assistant", "Python", "Power BI CLI", "Salesforce", "Excel", "PowerPoint"],
       implemented:
-        "Learned the team's workflow, then used AI to build an automated process that fills the quarterly reporting template. Built it to be modular so it can be ported into Hydra once Hydra supports Power BI integration.",
+        "Learned the team's workflow, then used AI to build the generator: it connects to the dashboard through the Power BI CLI, gives me an interface to apply each request's filters and downloads the slide into the deck, with one number pulled directly from a Salesforce dashboard. Built it to be modular so it can be ported into Hydra once Hydra supports Power BI integration.",
       results:
-        "A deck takes about 20 seconds, with numbers that match the dashboard. Leadership asked to explore how to operationalise it within data-security and Power BI permission requirements.",
+        "A deck takes about 20 seconds, with numbers that match the source dashboards. Leadership asked to explore how to operationalise it within data-security and Power BI permission requirements.",
       nextOpportunity:
         "Port it into Hydra once Hydra supports Power BI integration, and keep supporting other Hydra requests to help AI adoption in the team.",
       before: {
@@ -472,9 +473,35 @@ export const DEFAULT_CONTENT: Content = {
         metrics: [],
       },
       after: {
-        title: "Automated with AI",
-        steps: ["Add one row per market to a shared Excel file", "The generator fills the numbers from the GSCS Demand Dashboard", "Each row gets an Open deck link"],
+        title: "Automated with a generator built using AI",
+        steps: ["The team adds one row per market to a shared Excel sheet", "I apply each row's filters and the generator fills in the numbers", "Each row gets an Open deck link"],
         metrics: [{ label: "Time per deck", value: "≈20 seconds", note: "" }],
+      },
+    },
+    {
+      id: "ai-google-ads-script",
+      title: "Google Ads Reporting Script, Built with AI",
+      status: "prototype",
+      isSample: false,
+      rotationId: R2,
+      existingWorkflow: "The visuals and summaries for the quarterly Google Ads report were built by hand; I completed Q1 that way.",
+      friction: "Building the report took real effort every quarter, leaving less time to work out what happened.",
+      opportunity: "Use AI to build a script that generates the report visuals straight from the Google Ads API.",
+      architecture: ["Google Ads API", "R script", "Report visuals", "Summaries from a modified template"],
+      technologies: ["AI coding assistant", "R", "Google Ads API"],
+      implemented:
+        "Used AI to build an R script that pulls Google Ads data through the API and generates the quarterly report visuals. The summaries come from an existing template that I modified.",
+      results: "Reduced the time needed to generate visuals and summaries for the quarterly Google Ads reports.",
+      nextOpportunity: "",
+      before: {
+        title: "Manual quarterly report",
+        steps: ["Build the report visuals by hand", "Write the summaries"],
+        metrics: [],
+      },
+      after: {
+        title: "Script-generated visuals",
+        steps: ["The R script generates the visuals from the Google Ads API", "Summaries from the modified template"],
+        metrics: [],
       },
     },
     {
@@ -521,7 +548,7 @@ export const DEFAULT_CONTENT: Content = {
     synthesis:
       "I started in the back end, where the numbers are analysed. SEM showed me how marketing is executed online, and Global Field Execution showed me how it is executed in the field. In every team I ended up building the same kind of thing: tools that take data the team already has and make it easier to use, from Amplitude dashboards to an automated paid search report to a QBR slide generator. Seeing all three stages from the inside means I can follow the work from execution to measurement and spot where analytics and AI can remove friction.",
     crossBoundaryOpportunities: [
-      "Move the QBR slide generator into Hydra once Power BI integration is allowed",
+      "Move the QBR slide generator into Hydra once Hydra supports Power BI integration",
       "Bring Demandbase events into Amplitude so search reporting covers them",
     ],
   },
@@ -543,7 +570,7 @@ export const DEFAULT_CONTENT: Content = {
       {
         title: "AI and Automation",
         description: "Identify repetitive work and automate it, using AI where it fits.",
-        evidence: "QBR slide generator, automated with AI, and Hydra use cases (Global Field Execution); Siemens GPT bot and Google Ads API reporting script (SEM); Siemens GPT trainer cohort",
+        evidence: "QBR slide generator built with AI, and Hydra use cases (Global Field Execution); Siemens GPT bot and Google Ads reporting script built with AI (SEM); Siemens GPT trainer cohort",
       },
       {
         title: "Technical-to-Business Translation",
@@ -564,7 +591,7 @@ export const DEFAULT_CONTENT: Content = {
       "Exceeds Expectations in both completed rotations, on all six objectives",
       "Laid the groundwork for a B2B marketing mix model DAA will build on through FY26 and beyond",
       "Built SEM's quarterly paid search reporting framework and consolidated 20+ Amplitude reports into two dashboards",
-      "Used AI to automate the EMEA field team's quarterly report entry: about 20 seconds per deck",
+      "Used AI to build a tool that automates the EMEA field team's quarterly report entry: about 20 seconds per deck",
       "Rebuilt DAA's official Amplitude dashboards and trained another team to use them",
       "Trainer for Siemens GPT and mentor for the Siemens Immersive Design Challenge",
     ],

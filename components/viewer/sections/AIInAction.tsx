@@ -108,6 +108,7 @@ function BeforeAfter({ initiative }: { initiative: AiInitiative }) {
 }
 
 function Detail({ n, label, text, children }: { n: string; label: string; text?: string; children?: React.ReactNode }) {
+  if (text !== undefined && !text.trim() && !children) return null;
   return (
     <div>
       <Label>
