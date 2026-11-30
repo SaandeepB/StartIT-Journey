@@ -72,7 +72,8 @@ export const DEFAULT_CONTENT: Content = {
         "Careful data preparation directly determines the quality and reliability of analytical outcomes.",
       ],
       rank: 1,
-      rankReason: "[Why this is your top pick — e.g. it is closest to the analytics and automation work you want to do next.]",
+      rankReason:
+        "My top pick because it is the closest fit to my skill set and to the role I want next: hands-on analytics, from a marketing mix model in Python and SQL to Amplitude dashboards and analytics requests from teams across Siemens, where the work shapes how marketing decides where to spend.",
     },
     {
       id: R2,
@@ -98,7 +99,8 @@ export const DEFAULT_CONTENT: Content = {
         "Niche campaigns need a different definition of success: relevant engagement and qualified clicks, not just traffic volume.",
       ],
       rank: 2,
-      rankReason: "[Why this is your second pick.]",
+      rankReason:
+        "Second because it showed me the other half of the role I want: taking analytics into a marketing execution team. I learned how campaigns actually run, built the team's quarterly reporting framework, and saw how much analytics and AI can do for a non-technical team. It would also mean collaborating with Craig, who is thinking ahead about AI and how workflows connect across Siemens.",
     },
     {
       id: R3,
