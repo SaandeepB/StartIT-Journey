@@ -82,8 +82,6 @@ export const MomentTypeEnum = z.enum(["high", "low", "turning"]);
 export const AiStatusEnum = z.enum(["idea", "prototype", "pilot", "production"]);
 export type AiStatus = z.infer<typeof AiStatusEnum>;
 
-export const ThemeTypeEnum = z.enum(["strength", "improved", "developing"]);
-
 /* ── Building blocks ─────────────────────────────────────────────────────── */
 
 export const MetricSchema = z.object({
@@ -171,12 +169,6 @@ export const ReviewSchema = z.object({
   rotationId: rotationRef(),
   rating: text("Exactly as written on the review, e.g. “Exceeds Expectations” or “4”"),
   ratingScale: text("The scale used, e.g. “1–5” or “Below / Meets / Exceeds”"),
-  numericValue: meta(z.number().nullable().default(null), {
-    help: "Only if the scale is numeric. Used for the comparison chart when all scales match.",
-  }),
-  scaleMax: meta(z.number().nullable().default(null), {
-    help: "Top of the numeric scale, e.g. 5",
-  }),
   category: text("Performance category / band, e.g. “Strong Performer”"),
   managerFeedback: longText("Manager feedback — quote or faithful paraphrase", 5),
   feedbackSource: text("e.g. Final rotation review, March 2026"),
@@ -185,16 +177,6 @@ export const ReviewSchema = z.object({
   supportingExamples: strList("Examples of work that support the feedback"),
 });
 export type Review = z.infer<typeof ReviewSchema>;
-
-export const FeedbackThemeSchema = z.object({
-  theme: text("A recurring theme, e.g. “Takes ownership of ambiguous work”"),
-  type: meta(ThemeTypeEnum.default("strength"), {
-    help: "Strength = consistent · Improved = got measurably better · Developing = still growing",
-  }),
-  rotationIds: rotationRefs("Rotations where this theme appeared in feedback"),
-  note: text("Optional supporting note"),
-});
-export type FeedbackTheme = z.infer<typeof FeedbackThemeSchema>;
 
 /* ── Learning curve ──────────────────────────────────────────────────────── */
 
@@ -314,17 +296,10 @@ export const PillarSchema = z.object({
   evidence: text("Which rotation or project demonstrates this"),
 });
 
-export const RoadmapPhaseSchema = z.object({
-  label: text("e.g. First 30 days"),
-  title: text("Short theme for the phase"),
-  items: strList("Concrete activities"),
-});
-
 export const ProposedRoleSchema = z.object({
   roleTitle: text("Working title — can be refined with leadership"),
   positioning: text("One line on what the role connects"),
   pillars: z.array(PillarSchema).default([]),
-  roadmap: z.array(RoadmapPhaseSchema).default([]),
   closingStatement: longText("", 4),
   asks: strList("What you need from leadership to make this real (optional)"),
 });
@@ -388,7 +363,6 @@ export const ContentSchema = z.object({
   rotations: z.array(RotationSchema).default([]),
   projects: z.array(ProjectSchema).default([]),
   performance: z.array(ReviewSchema).default([]),
-  feedbackThemes: z.array(FeedbackThemeSchema).default([]),
   learning: z.array(LearningDomainSchema).default([]),
   moments: z.array(MomentSchema).default([]),
   beyond: z.array(BeyondSchema).default([]),
@@ -418,10 +392,9 @@ export const EDITOR_SECTIONS: {
   { group: "03 Projects & Impact", key: "projects", title: "Projects", description: "Case studies organised by rotation. The most important section." },
   { group: "03 Projects & Impact", key: "aiInitiatives", title: "AI initiatives", description: "Before/after workflows, what you built, status and next steps." },
   { group: "04 Growth & Feedback", key: "performance", title: "Performance reviews", description: "Final ratings, scales, manager feedback and supporting evidence." },
-  { group: "04 Growth & Feedback", key: "feedbackThemes", title: "Feedback themes", description: "Recurring strengths, improvements and development areas." },
   { group: "04 Growth & Feedback", key: "learning", title: "Learning curve", description: "Capabilities and the level reached in each rotation." },
   { group: "05 What's Next", key: "connectingDots", title: "Connecting the dots", description: "The strategic synthesis across rotations." },
-  { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Pillars, 30-60-90 roadmap and closing message." },
+  { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Role title, positioning, pillars and closing message." },
   { group: "Other", key: "executiveSummary", title: "Executive summary", description: "The one-page version for leadership (/summary)." },
   { group: "Other", key: "settings", title: "Settings", description: "Placeholder highlighting and sample badges." },
 ];

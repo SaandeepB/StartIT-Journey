@@ -78,14 +78,13 @@ from the content schema, so every field in every section is editable:
 | Profile & introduction | name, designation, programme, dates, headline, narrative, key capabilities, photo, contact |
 | Rotations | team, function, dates, manager / mentor, responsibilities, technologies, learnings, your ranking and why |
 | Projects | full 12-part case studies, ownership type, status, metrics, images, featured flag |
-| Performance reviews | rating, scale, numeric value, category, manager feedback, strengths, development areas, examples |
-| Feedback themes | recurring strengths / improvements / development areas and which rotations they appeared in |
+| Performance reviews | rating, scale, category, manager feedback, strengths, development areas, examples |
 | Learning curve | capabilities per domain with the level reached in each rotation |
 | Highs, lows & turning points | moments, with the lesson or adaptation — shown inside the rotation they belong to |
 | Beyond the rotations | roles outside the rotations and memories, with photos |
 | AI initiatives | the 8-part structure plus before/after workflows and status |
 | Connecting the dots | pillars, insight, synthesis, cross-boundary opportunities |
-| Proposed role | title, positioning, pillars, 30-60-90 roadmap, closing message |
+| Proposed role | title, positioning, pillars, closing message |
 | Executive summary | headline, summary, highlights |
 | Settings | placeholder highlighting, sample badges, empty-metric display |
 
@@ -95,12 +94,11 @@ How it works:
 - **Placeholders** are any `[bracketed text]`. They are outlined in amber on the live site
   until replaced, and the editor sidebar counts how many remain per section. Turn off
   *Settings → Highlight placeholders* before presenting if some are intentionally blank.
-- **Sample content** (illustrative projects, tools, moments, AI initiatives) carries a
+- **Sample content** (illustrative projects, learning levels, moments, AI initiatives) carries a
   *Sample* badge until you untick “Sample content” on the item or delete it.
 - **Metrics** have a label and a value. Leave the value blank until you can verify it; the
   site shows “To be measured” rather than inventing a number.
-- **Ratings** are entered exactly as written on the review, with the scale. The numeric
-  comparison chart only appears when every rotation has a numeric value on an identical scale.
+- **Ratings** are entered exactly as written on the review, with the scale if there is one.
 - **Save** with the button or ⌘S / Ctrl+S. Saves are versioned; if someone saved from another
   device in the meantime you get a conflict notice instead of overwriting them.
 - **Safety nets:** unsaved edits are kept in the browser as a draft; the ⋯ menu offers

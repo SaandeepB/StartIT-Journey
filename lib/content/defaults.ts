@@ -279,8 +279,6 @@ export const DEFAULT_CONTENT: Content = {
       rotationId: R1,
       rating: "Exceeds Expectations",
       ratingScale: "",
-      numericValue: null,
-      scaleMax: null,
       category: "Exceeds on all 3 objectives, midterm and final",
       managerFeedback:
         "“It's been a joy to work with Saandeep over the past 6 months… He is technically skilled, a thoughtful problem solver, and fun to be around. The whole team has had nothing but positive things to say about him, and he is always welcome back at the SDP team in the future. He completed all 3 rotational objectives beyond expectations, and also helped out with other projects. I think he'll have a long and successful career here at Siemens.”",
@@ -301,8 +299,6 @@ export const DEFAULT_CONTENT: Content = {
       rotationId: R2,
       rating: "Exceeds Expectations",
       ratingScale: "",
-      numericValue: null,
-      scaleMax: null,
       category: "Exceeds on all 3 objectives (final)",
       managerFeedback:
         "“Over the course of the program, Saandeep has demonstrated a strong willingness to learn, adaptability, and a positive attitude toward new challenges. He has consistently incorporated feedback into his work, become more independent over time, and contributed meaningfully to the team's objectives.”",
@@ -327,8 +323,6 @@ export const DEFAULT_CONTENT: Content = {
       rotationId: R3,
       rating: "In progress",
       ratingScale: "",
-      numericValue: null,
-      scaleMax: null,
       category: "",
       managerFeedback: "",
       feedbackSource: "Rotation runs until December 2026",
@@ -338,14 +332,6 @@ export const DEFAULT_CONTENT: Content = {
     },
   ],
 
-  feedbackThemes: [
-    { theme: "Curiosity and a strong willingness to learn", type: "strength", rotationIds: [R1, R2], note: "" },
-    { theme: "Technical skill and aptitude", type: "strength", rotationIds: [R1, R2], note: "" },
-    { theme: "Independence and resourcefulness on large tasks", type: "strength", rotationIds: [R1], note: "" },
-    { theme: "Making complex data simple for stakeholders", type: "strength", rotationIds: [R1], note: "" },
-    { theme: "Independence in a new domain", type: "improved", rotationIds: [R2], note: "" },
-    { theme: "Confidence in sharing ideas and owning complex work", type: "developing", rotationIds: [R2], note: "" },
-  ],
 
   learning: [
     {
@@ -382,7 +368,7 @@ export const DEFAULT_CONTENT: Content = {
       title: "Not meeting the team in person",
       rotationId: R1,
       description: "I worked with the team remotely and, to date, haven't met any of them in person.",
-      lesson: "[How you built working relationships remotely.]",
+      lesson: "",
     },
     {
       type: "high",
@@ -427,7 +413,8 @@ export const DEFAULT_CONTENT: Content = {
       isSample: false,
       title: "Trainer — Siemens GPT",
       context: "Alongside the rotations",
-      description: "[What you trained colleagues on, who attended, and how many sessions you ran.]",
+      description:
+        "AiM Level 0, a course showcasing what Siemens GPT can do, included a sign-up link for anyone interested in becoming a trainer. I signed up and was accepted into the trainer cohort.",
       images: [],
     },
     {
@@ -435,7 +422,7 @@ export const DEFAULT_CONTENT: Content = {
       isSample: false,
       title: "Mentor — Siemens Immersive Design Challenge",
       context: "Alongside the rotations",
-      description: "[Who you mentored and what the challenge involved.]",
+      description: "Mentored a team from the US, pointing them to relevant resources on Siemens software.",
       images: [],
     },
     {
@@ -444,7 +431,7 @@ export const DEFAULT_CONTENT: Content = {
       title: "Leadership tours of the Solution Center",
       context: "Realize LIVE 2026",
       description:
-        "Two Solution Center tours for leadership at Realize LIVE 2026: one with [Mark — confirm full name], Scott and Stacey, and another with Timo Nentwich, which came with a really funny story. [Tell the story in two or three sentences.]",
+        "Two Solution Center tours for leadership at Realize LIVE 2026: one with Mark Bulger, Mark Strobel, Scott and Stacey, and another with Timo Nentwich, which came with a really funny story.",
       images: [
         { url: "/images/realize-live-2026-timo-nentwich.jpg", caption: "With Timo Nentwich at Realize LIVE 2026" },
         { url: "/images/realize-live-2026.jpg", caption: "At Realize LIVE 2026" },
@@ -525,35 +512,6 @@ export const DEFAULT_CONTENT: Content = {
         title: "Technical-to-Business Translation",
         description: "Explain data and AI in plain language so teams adopt it.",
         evidence: "Amplitude training for another team; Global Field Execution lesson",
-      },
-    ],
-    roadmap: [
-      {
-        label: "First 30 days",
-        title: "Understand and map",
-        items: [
-          "Understand leadership priorities and current pain points",
-          "Map the key marketing and reporting workflows end to end",
-          "Identify systems, data sources and dependencies",
-        ],
-      },
-      {
-        label: "Next 60 days",
-        title: "Prioritise and prototype",
-        items: [
-          "Prioritise opportunities by value and feasibility",
-          "Develop solution concepts with the teams involved",
-          "Validate feasibility and build focused prototypes",
-        ],
-      },
-      {
-        label: "Next 90 days",
-        title: "Implement and scale",
-        items: [
-          "Implement selected improvements with clear owners",
-          "Measure impact against the baseline",
-          "Document reusable solutions and establish a scalable roadmap",
-        ],
       },
     ],
     closingStatement:

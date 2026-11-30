@@ -89,27 +89,7 @@ export const MOMENT_TYPE = {
   turning: { label: "Turning points", singular: "Turning point", intro: "Moments that changed how I think about the work." },
 } as const;
 
-export const THEME_TYPE = {
-  strength: { label: "Consistent strengths", short: "Strength" },
-  improved: { label: "Skills that improved", short: "Improved" },
-  developing: { label: "Still developing", short: "Developing" },
-} as const;
-
 /* ── Rules ───────────────────────────────────────────────────────────────── */
-
-const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
-
-/**
- * Ratings may only be compared numerically when every rotation has a numeric
- * value on the same scale. Otherwise the viewer shows them side by side only.
- */
-export function compatibleScales(reviews: Review[]): boolean {
-  if (reviews.length < 2) return false;
-  if (!reviews.every((r) => r.numericValue != null && r.scaleMax != null && r.scaleMax > 0)) return false;
-  const max = reviews[0].scaleMax;
-  const scale = norm(reviews[0].ratingScale);
-  return reviews.every((r) => r.scaleMax === max && norm(r.ratingScale) === scale);
-}
 
 export function isPlaceholder(value: string | undefined): boolean {
   return !!value && /^\s*\[[^\]]*\]\s*$/.test(value);
