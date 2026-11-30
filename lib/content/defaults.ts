@@ -112,7 +112,7 @@ export const DEFAULT_CONTENT: Content = {
       summary:
         "Field marketing execution for the EMEA zone, the furthest point from analytics and the last piece of the marketing workflow. My focus has been using AI to reduce the team's manual work, starting with quarterly reporting.",
       responsibilities: [
-        "Used AI to build a generator that automates quarterly report entry: it fills the QBR Engagement metrics slide from the GSCS Demand Dashboard (Power BI, plus one number from a Salesforce dashboard) in about 20 seconds per deck",
+        "Used AI to build a generator that automates quarterly report entry: it fills the QBR Engagement metrics slide from the GSCS Demand Dashboard (Power BI, plus one number from a Salesforce dashboard) in about 20 seconds per deck; the team starts using it now, with an enablement session in December 2026",
         "Working on other Hydra use cases to help the team adopt AI; the generator is modular so it can move into Hydra once Hydra supports Power BI integration",
         "Getting hands-on field execution experience in the Italy region with my mentor Sonia, looking at how Strategy on a Page and Program on a Page are done for some accounts",
       ],
@@ -132,7 +132,7 @@ export const DEFAULT_CONTENT: Content = {
       subtitle:
         "Fills the Engagement metrics slide of the FY27 Business Needs QBR template straight from the GSCS Demand Dashboard, in about 20 seconds per deck.",
       ownership: "owned",
-      status: "prototype",
+      status: "delivered",
       featured: true,
       isSample: false,
       businessContext:
@@ -142,7 +142,7 @@ export const DEFAULT_CONTENT: Content = {
       whyItMattered:
         "QBR decks need numbers that match the source dashboards exactly, for every market, without extra effort or extra Power BI access for the people preparing them.",
       myRole:
-        "I built the tool on my own initiative and run the generator for the team today.",
+        "I built the tool on my own initiative. The team is starting to use it now, and I am running an enablement session for them in December 2026.",
       approach:
         "The generator connects to the GSCS Demand Dashboard through the Power BI CLI and gives me an interface on my machine to apply each request's filters (time, geography, account and opportunity profile, product, and ACV/TCV), then download the slide into the deck. One number comes directly from a Salesforce dashboard. It only reads from these sources, so the numbers match. The team fills in their requirements in a shared Excel sheet, one row per market, and I generate the slides; each row gets an Open deck link. Nothing to install and no extra Power BI permission on their side.",
       tools: ["AI coding assistant", "Python", "Power BI CLI", "Salesforce", "Excel", "PowerPoint"],
@@ -269,7 +269,7 @@ export const DEFAULT_CONTENT: Content = {
       challenges: "Not every campaign is measured the same way, so the visuals had to stay meaningful for each campaign's goal.",
       solution: "An R script that produces the quarterly report visuals from Google Ads data.",
       businessImpact:
-        "Reduced the time needed to generate visuals and summaries for the quarterly Google Ads reports. [Add a before/after time if you have one.]",
+        "Used for one quarter's report, reducing the time needed to generate the visuals and summaries. The team's reporting changed after I left. [Add a before/after time if you have one.]",
       keyLearning: "Completing Q1 by hand showed me the effort involved, and how much time automation could save the team.",
       metrics: [],
       images: [],
@@ -452,7 +452,7 @@ export const DEFAULT_CONTENT: Content = {
     {
       id: "ai-qbr-reporting",
       title: "QBR Slide Generator, Built with AI",
-      status: "prototype",
+      status: "pilot",
       isSample: false,
       rotationId: R3,
       existingWorkflow:
@@ -464,7 +464,7 @@ export const DEFAULT_CONTENT: Content = {
       implemented:
         "Learned the team's workflow, then used AI to build the generator: it connects to the dashboard through the Power BI CLI, gives me an interface to apply each request's filters and downloads the slide into the deck, with one number pulled directly from a Salesforce dashboard. Built it to be modular so it can be ported into Hydra once Hydra supports Power BI integration.",
       results:
-        "A deck takes about 20 seconds, with numbers that match the source dashboards. Leadership asked to explore how to operationalise it within data-security and Power BI permission requirements.",
+        "A deck takes about 20 seconds, with numbers that match the source dashboards. The team is starting to use it now, with an enablement session in December 2026, and leadership is exploring how to operationalise it within data-security and Power BI permission requirements.",
       nextOpportunity:
         "Port it into Hydra once Hydra supports Power BI integration, and keep supporting other Hydra requests to help AI adoption in the team.",
       before: {
@@ -481,7 +481,7 @@ export const DEFAULT_CONTENT: Content = {
     {
       id: "ai-google-ads-script",
       title: "Google Ads Reporting Script, Built with AI",
-      status: "prototype",
+      status: "pilot",
       isSample: false,
       rotationId: R2,
       existingWorkflow: "The visuals and summaries for the quarterly Google Ads report were built by hand; I completed Q1 that way.",
@@ -491,7 +491,8 @@ export const DEFAULT_CONTENT: Content = {
       technologies: ["AI coding assistant", "R", "Google Ads API"],
       implemented:
         "Used AI to build an R script that pulls Google Ads data through the API and generates the quarterly report visuals. The summaries come from an existing template that I modified.",
-      results: "Reduced the time needed to generate visuals and summaries for the quarterly Google Ads reports.",
+      results:
+        "Used for one quarter's Google Ads report, reducing the time needed to generate the visuals and summaries. The team's reporting changed after I left.",
       nextOpportunity: "",
       before: {
         title: "Manual quarterly report",
