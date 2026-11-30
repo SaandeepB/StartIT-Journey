@@ -6,11 +6,10 @@ import type { Content } from "@/lib/content/schema";
 import { ContentProvider } from "./ContentContext";
 import { MiniTimeline } from "./sections/Intro";
 import { OwnershipBadge } from "./ProjectBits";
-import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container, Label } from "@/components/ui/SectionHeading";
 import { Paragraphs, Text } from "@/components/ui/Text";
-import { AI_STATUS, featuredProjects, hasText, reviewFor, rotationShort } from "@/lib/content/helpers";
+import { featuredProjects, hasText, reviewFor, rotationShort } from "@/lib/content/helpers";
 import { dateRange, truncate } from "@/lib/utils";
 
 export function ExecutiveSummary({ content }: { content: Content }) {
@@ -173,14 +172,6 @@ export function ExecutiveSummary({ content }: { content: Content }) {
                       {b.context && <span className="shrink-0 text-xs text-ink-500"><Text>{b.context}</Text></span>}
                     </li>
                   ))}
-                  {content.aiInitiatives
-                    .filter((a) => !a.isSample)
-                    .map((a) => (
-                      <li key={a.id} className="flex items-center justify-between gap-3 text-sm text-ink-200">
-                        <span><Text>{a.title}</Text></span>
-                        <Badge variant="outline">{AI_STATUS[a.status].label}</Badge>
-                      </li>
-                    ))}
                 </ul>
               </div>
             </section>

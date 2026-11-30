@@ -69,10 +69,6 @@ export function optionsOf(s: z.ZodTypeAny): string[] {
   return [...(s as z.ZodEnum<[string, ...string[]]>).options];
 }
 
-export function recordValueOf(s: z.ZodTypeAny): z.ZodTypeAny {
-  return defOf(s).valueType as z.ZodTypeAny;
-}
-
 /** Build a sensible empty value for a schema (used when adding list items). */
 export function defaultFor(schema: z.ZodTypeAny, idPrefix = "item", key?: string): unknown {
   const u = unwrap(schema);
@@ -94,8 +90,6 @@ export function defaultFor(schema: z.ZodTypeAny, idPrefix = "item", key?: string
       return u.hasDefault ? u.defaultValue : false;
     case "ZodEnum":
       return u.hasDefault ? u.defaultValue : optionsOf(u.inner)[0];
-    case "ZodRecord":
-      return {};
     default:
       return u.hasDefault ? u.defaultValue : u.nullable ? null : undefined;
   }
@@ -120,7 +114,6 @@ export function itemTitle(item: unknown, fallback: string): string {
 export const ID_PREFIX: Record<string, string> = {
   rotations: "rotation",
   projects: "project",
-  learning: "domain",
   aiInitiatives: "ai",
 };
 

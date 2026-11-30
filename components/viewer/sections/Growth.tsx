@@ -1,8 +1,7 @@
 "use client";
 
 import { Block } from "@/components/ui/SectionHeading";
-import { Performance } from "./Performance";
-import { Learning } from "./Learning";
+import { ReviewGrid } from "./Performance";
 
 export function Growth() {
   return (
@@ -10,11 +9,10 @@ export function Growth() {
       id="growth"
       number="04"
       eyebrow="Growth & Feedback"
-      title="How each team saw my work, and how I grew."
-      intro="Formal feedback from every rotation, followed by how my capabilities moved from first exposure to independent use."
+      title="How each team saw my work."
+      intro="Each rotation ends with a formal evaluation. Ratings are shown as written, alongside the manager's feedback, the strengths and development areas they named, and the work behind them."
     >
-      <Performance part />
-      <Learning part />
+      <ReviewGrid />
     </Block>
   );
 }

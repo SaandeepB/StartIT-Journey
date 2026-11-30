@@ -79,7 +79,6 @@ from the content schema, so every field in every section is editable:
 | Rotations | team, function, dates, manager / mentor, responsibilities, technologies, learnings, your ranking and why |
 | Projects | full 12-part case studies, ownership type, status, metrics, images, featured flag |
 | Performance reviews | rating, scale, category, manager feedback, strengths, development areas, examples |
-| Learning curve | capabilities per domain with the level reached in each rotation |
 | Highs, lows & turning points | moments, with the lesson or adaptation — shown inside the rotation they belong to |
 | Beyond the rotations | roles outside the rotations and memories, with photos |
 | AI initiatives | the 8-part structure plus before/after workflows and status |
@@ -94,7 +93,7 @@ How it works:
 - **Placeholders** are any `[bracketed text]`. They are outlined in amber on the live site
   until replaced, and the editor sidebar counts how many remain per section. Turn off
   *Settings → Highlight placeholders* before presenting if some are intentionally blank.
-- **Sample content** (illustrative projects, learning levels, moments, AI initiatives) carries a
+- **Sample content** (illustrative projects, moments, AI initiatives) carries a
   *Sample* badge until you untick “Sample content” on the item or delete it.
 - **Metrics** have a label and a value. Leave the value blank until you can verify it; the
   site shows “To be measured” rather than inventing a number.
@@ -192,9 +191,7 @@ components/editor/         schema-driven form renderer (Field.tsx) and editor sh
 Data colours were validated with a colour-vision-deficiency checker: rotation identity uses
 blue `#3987e5`, teal `#199e70`, amber `#c98500` (passes adjacent and all-pairs checks on the
 card surface; violet was rejected as a third series because blue↔violet fails the
-normal-vision floor), and capability levels use a single-hue ordinal ramp
-`#1c5cab → #3987e5 → #86b6ef`. Every chart has a legend, hover details and a table twin;
-bars are ≤ 24 px with 2 px gaps.
+normal-vision floor).
 
 ---
 

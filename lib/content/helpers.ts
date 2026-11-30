@@ -1,8 +1,6 @@
 import type {
   AiStatus,
-  Capability,
   Content,
-  Level,
   Moment,
   Ownership,
   Project,
@@ -69,13 +67,6 @@ export const PROJECT_STATUS: Record<Project["status"], string> = {
   proposed: "Proposed",
 };
 
-export const LEVEL: Record<Level, { label: string; rank: number; short: string }> = {
-  none: { label: "Not yet", rank: 0, short: "—" },
-  introduced: { label: "Introduced", rank: 1, short: "I" },
-  practiced: { label: "Practiced", rank: 2, short: "P" },
-  applied: { label: "Independently applied", rank: 3, short: "A" },
-};
-
 export const AI_STATUS: Record<AiStatus, { label: string; description: string }> = {
   idea: { label: "Idea", description: "Use case identified, not yet built" },
   prototype: { label: "Prototype", description: "Working proof of concept, not relied on" },
@@ -100,17 +91,6 @@ export function hasText(value: string | undefined | null): value is string {
 }
 
 /* ── Derived data ────────────────────────────────────────────────────────── */
-
-export function levelCounts(capabilities: Capability[], rotationIds: string[]) {
-  return rotationIds.map((rid) => {
-    const counts = { introduced: 0, practiced: 0, applied: 0 };
-    for (const c of capabilities) {
-      const lvl = c.levels[rid];
-      if (lvl && lvl !== "none") counts[lvl] += 1;
-    }
-    return { rotationId: rid, ...counts, total: capabilities.length };
-  });
-}
 
 export function summaryStats(content: Content) {
   const real = content.projects.filter((p) => !p.isSample);
