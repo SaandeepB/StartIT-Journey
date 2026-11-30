@@ -272,7 +272,6 @@ export const ProposedRoleSchema = z.object({
   positioning: text("One line on what the role connects"),
   pillars: z.array(PillarSchema).default([]),
   closingStatement: longText("", 4),
-  asks: strList("What you need from leadership to make this real (optional)"),
 });
 
 /* ── Profile & summary ───────────────────────────────────────────────────── */

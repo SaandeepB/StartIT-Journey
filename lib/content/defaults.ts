@@ -583,7 +583,6 @@ export const DEFAULT_CONTENT: Content = {
     ],
     closingStatement:
       "I don't just want to work within a single workflow. I want to help connect them: combining what I learned about marketing across three teams with analytics and hands-on AI skills, so every team can work in a more connected, data-driven way.",
-    asks: ["[e.g. A sponsor in leadership and access to the systems in scope]"],
   },
 
   executiveSummary: {

@@ -71,18 +71,6 @@ export function Role({ part }: { part?: boolean }) {
             <blockquote className="mt-4 max-w-3xl text-balance text-2xl font-medium leading-snug text-white sm:text-3xl">
               <Text>{role.closingStatement}</Text>
             </blockquote>
-            {role.asks.filter(hasText).length > 0 && (
-              <div className="mt-8 max-w-2xl">
-                <Label>What would make this real</Label>
-                <ul className="mt-2 space-y-1.5 text-sm text-ink-300">
-                  {role.asks.filter(hasText).map((a, i) => (
-                    <li key={i}>
-                      <Text>{a}</Text>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <ButtonLink href="/summary" variant="primary" size="lg">
                 <FileText className="h-4 w-4" /> Executive summary
