@@ -56,7 +56,7 @@ export const DEFAULT_CONTENT: Content = {
       startDate: "2025-07",
       endDate: "2025-12",
       durationLabel: "6 months",
-      manager: "Colin Gallagher",
+      manager: "Colin Galagher",
       mentor: "Henry Zale",
       summary:
         "The back end of marketing, where the numbers are analysed. My three objectives were laying the groundwork for a marketing mix model, refreshing the team's official Amplitude dashboards, and managing the DAA request queue.",
