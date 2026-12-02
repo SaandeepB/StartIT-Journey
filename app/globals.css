@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Short desktop windows (e.g. 1366×768, browser chrome on a laptop). */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
 /* ─────────────────────────────────────────────────────────────────────────────
    Theme — premium enterprise technology aesthetic
    Dark navy foundation · white/light-grey type · electric blue + violet accents
@@ -182,6 +185,14 @@ body[data-dialog-open="true"] {
   }
 }
 
+/* Podium step → its reason: briefly highlight the target card. */
+@keyframes rank-flash {
+  0% { box-shadow: 0 0 0 0 rgba(91, 147, 255, 0); }
+  20% { box-shadow: 0 0 0 3px rgba(91, 147, 255, 0.55); }
+  100% { box-shadow: 0 0 0 0 rgba(91, 147, 255, 0); }
+}
+.rank-reason:target { animation: rank-flash 1.6s ease-out; }
+
 /* ── Print ────────────────────────────────────────────────────────────────── */
 @media print {
   @page { margin: 14mm; }
@@ -206,4 +217,11 @@ body[data-dialog-open="true"] {
   .ph { box-shadow: 0 1px 0 0 #c98500; background: #fff7e6; }
   a { text-decoration: none; }
   svg text { fill: #111 !important; }
+
+  /* Résumé: print as the document itself, not as a card on a page. */
+  .resume-wrap { padding: 0 !important; max-width: none !important; }
+  .resume-full { max-width: none !important; padding: 0 !important; font-size: 10.5pt !important; border: 0 !important; }
+  .resume-sheet { background: #fff !important; box-shadow: none !important; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .resume-sheet thead tr { background: #eef2f8 !important; }
+  .resume-sheet a { color: #1f5fbf !important; }
 }

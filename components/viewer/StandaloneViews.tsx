@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Play } from "lucide-react";
+import { ArrowLeft, FileUser, Play } from "lucide-react";
 import type { Content, Project } from "@/lib/content/schema";
 import { ContentProvider } from "./ContentContext";
 import { ProjectDialogProvider } from "./ProjectDialog";
@@ -22,9 +22,14 @@ function Bar({ back, backLabel }: { back: string; backLabel: string }) {
         <Link href={back} className="inline-flex items-center gap-1.5 text-sm text-ink-300 hover:text-white">
           <ArrowLeft className="h-4 w-4" /> {backLabel}
         </Link>
-        <ButtonLink href="/present" variant="primary" size="sm">
-          <Play className="h-3.5 w-3.5" /> Present
-        </ButtonLink>
+        <div className="flex items-center gap-2">
+          <ButtonLink href="/resume" variant="ghost" size="sm">
+            <FileUser className="h-4 w-4" /> Résumé
+          </ButtonLink>
+          <ButtonLink href="/present" variant="primary" size="sm">
+            <Play className="h-3.5 w-3.5" /> Present
+          </ButtonLink>
+        </div>
       </Container>
     </div>
   );
@@ -37,7 +42,7 @@ export function RotationView({ content, index }: { content: Content; index: numb
   return (
     <ContentProvider content={content}>
       <ProjectDialogProvider>
-        <Bar back="/#journey" backLabel="Rotational journey" />
+        <Bar back="/#journey" backLabel="The journey" />
         <main>
           <Container className="py-12">
             <div className="eyebrow flex items-center gap-2">

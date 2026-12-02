@@ -111,3 +111,43 @@ export function featuredProjects(content: Content): Project[] {
   const featured = content.projects.filter((p) => p.featured);
   return featured.length ? featured : content.projects.slice(0, 3);
 }
+
+/* ── Ranking ─────────────────────────────────────────────────────────────── */
+
+export type RankedRotation = { rotation: Rotation; index: number; rank: number };
+
+/** Rotations that have a rank, ordered 1st → last. */
+export function rankedRotations(content: Content): RankedRotation[] {
+  return content.rotations
+    .map((rotation, index) => ({ rotation, index, rank: rotation.rank ?? NaN }))
+    .filter((r) => Number.isFinite(r.rank))
+    .sort((a, b) => a.rank - b.rank);
+}
+
+export function ordinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Jul – Dec 2025", or "Jul 2025 – Jan 2026" when the years differ. */
+export function shortRange(start: string, end: string): string {
+  const a = /^(\d{4})-(\d{2})$/.exec(start ?? "");
+  const b = /^(\d{4})-(\d{2})$/.exec(end ?? "");
+  if (!a || !b) return "";
+  const [sm, em] = [MONTHS[+a[2] - 1], MONTHS[+b[2] - 1]];
+  return a[1] === b[1] ? `${sm} – ${em} ${b[1]}` : `${sm} ${a[1]} – ${em} ${b[1]}`;
+}
+
+/** True while today's month falls inside the rotation's dates. */
+export function isInProgress(rotation: Rotation, now = new Date()): boolean {
+  const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  return !!rotation.startDate && !!rotation.endDate && rotation.startDate <= ym && ym <= rotation.endDate;
+}
+
+/** "June 2025 – Present" → "2025 – Present"; "August 2021 – July 2023" → "2021 – 2023". */
+export function compactYears(dates: string): string {
+  return dates.replace(/[A-Za-z]+\.?\s+(\d{4})/g, "$1");
+}

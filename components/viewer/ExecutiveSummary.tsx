@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Play, Printer } from "lucide-react";
+import { ArrowLeft, FileUser, Play, Printer } from "lucide-react";
 import type { Content } from "@/lib/content/schema";
 import { ContentProvider } from "./ContentContext";
 import { MiniTimeline } from "./sections/Intro";
@@ -9,13 +9,14 @@ import { OwnershipBadge } from "./ProjectBits";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container, Label } from "@/components/ui/SectionHeading";
 import { Paragraphs, Text } from "@/components/ui/Text";
-import { featuredProjects, hasText, reviewFor, rotationShort } from "@/lib/content/helpers";
+import { featuredProjects, hasText, ordinal, rankedRotations, reviewFor, rotationShort } from "@/lib/content/helpers";
 import { dateRange, truncate } from "@/lib/utils";
 
 export function ExecutiveSummary({ content }: { content: Content }) {
   const { profile, executiveSummary, proposedRole } = content;
   const featured = featuredProjects(content);
   const programDates = dateRange(profile.programStart, profile.programEnd, "");
+  const ranked = rankedRotations(content);
 
   return (
     <ContentProvider content={content}>
@@ -26,8 +27,12 @@ export function ExecutiveSummary({ content }: { content: Content }) {
               <ArrowLeft className="h-4 w-4" /> Full portfolio
             </Link>
             <div className="flex items-center gap-2">
+              <ButtonLink href="/resume" variant="ghost" size="sm">
+                <FileUser className="h-4 w-4" /> <span className="max-sm:sr-only">Résumé</span>
+              </ButtonLink>
               <Button size="sm" onClick={() => window.print()}>
-                <Printer className="h-4 w-4" /> Print / save as PDF
+                <Printer className="h-4 w-4" /> <span className="max-sm:hidden">Print / save as PDF</span>
+                <span className="sm:hidden">Print</span>
               </Button>
               <ButtonLink href="/present" variant="primary" size="sm">
                 <Play className="h-3.5 w-3.5" /> Present
@@ -50,6 +55,34 @@ export function ExecutiveSummary({ content }: { content: Content }) {
                 {programDates && <> · {programDates}</>} · <Text>{profile.totalDurationLabel}</Text>
               </p>
             </header>
+
+            {ranked.length > 0 && (
+              <section className="card mt-8 p-5 print-avoid">
+                <Label>The decision to be made</Label>
+                {hasText(content.decision.title) && (
+                  <div className="mt-2 text-lg font-semibold text-white">
+                    <Text>{content.decision.title}</Text>
+                  </div>
+                )}
+                <ol className="mt-3 space-y-1.5 text-sm text-ink-200">
+                  {ranked.map(({ rotation, rank }) => (
+                    <li key={rotation.id} className="flex gap-3">
+                      <span className="w-8 shrink-0 font-mono font-semibold text-white">{ordinal(rank)}</span>
+                      <span>
+                        <span className="font-medium text-white">
+                          <Text>{rotation.teamName}</Text>
+                        </span>
+                        {hasText(rotation.rankHeadline) && (
+                          <span className="text-ink-400">
+                            {" "}— <Text>{rotation.rankHeadline}</Text>
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             <section className="mt-8 space-y-3 text-[15px] leading-relaxed text-ink-200">
               <Paragraphs text={executiveSummary.summary} />

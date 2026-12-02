@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Keyboard } from "lucide-react";
 import { Dialog } from "@/components/ui/Dialog";
 import { SECTION_IDS, currentSectionIndex, scrollToSection } from "./sections";
+import { useResumeDialog } from "./Resume";
 
 function isTyping(target: EventTarget | null) {
   const el = target as HTMLElement | null;
@@ -17,6 +18,7 @@ const SHORTCUTS: [string, string][] = [
   ["→ / J", "Next section"],
   ["← / K", "Previous section"],
   ["Home / End", "First / last section"],
+  ["R", "Open the résumé"],
   ["P", "Open presentation mode"],
   ["S", "Open executive summary"],
   ["?", "Show this help"],
@@ -26,6 +28,7 @@ const SHORTCUTS: [string, string][] = [
 export function KeyboardShortcuts() {
   const router = useRouter();
   const [help, setHelp] = useState(false);
+  const { openResume } = useResumeDialog();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -51,6 +54,9 @@ export function KeyboardShortcuts() {
           e.preventDefault();
           scrollToSection(SECTION_IDS[SECTION_IDS.length - 1]);
           break;
+        case "r":
+          openResume();
+          break;
         case "p":
           router.push("/present");
           break;
@@ -64,7 +70,7 @@ export function KeyboardShortcuts() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
+  }, [router, openResume]);
 
   return (
     <>

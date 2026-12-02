@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, FileUser, Maximize, Minimize, X } from "lucide-react";
 import type { Content } from "@/lib/content/schema";
 import { ContentProvider } from "./ContentContext";
 import { ProjectDialogProvider } from "./ProjectDialog";
+import { ResumeDialogProvider, useResumeDialog } from "./Resume";
 import { PresentationProvider } from "./PresentationContext";
 import { Mark } from "./Nav";
 import { SECTIONS } from "./sections";
@@ -24,6 +25,31 @@ function isTyping(target: EventTarget | null) {
   if (!el) return false;
   const tag = el.tagName;
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+}
+
+/** Résumé pill in the control bar; "R" opens it too. */
+function ResumeControl() {
+  const { openResume } = useResumeDialog();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (isTyping(e.target) || document.body.dataset.dialogOpen === "true") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "r") openResume();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openResume]);
+  return (
+    <button
+      type="button"
+      onClick={openResume}
+      aria-haspopup="dialog"
+      aria-label="Open the résumé"
+      className="mr-1 flex h-9 items-center gap-1.5 rounded-full border border-white/12 bg-navy-900/70 px-3 text-sm text-ink-200 hover:text-white"
+    >
+      <FileUser className="h-4 w-4" /> <span className="max-sm:hidden">Résumé</span>
+    </button>
+  );
 }
 
 const variants = {
@@ -131,12 +157,14 @@ export function Presentation({ content }: { content: Content }) {
     };
   }, []);
 
-  const api = useMemo(() => ({ active: true, next: () => go(index + 1), prev: () => go(index - 1) }), [go, index]);
+  const api = useMemo(() => ({ active: true, next: () => go(index + 1), prev: () => go(index - 1), goTo: go }), [go, index]);
   const Slide = SLIDES[index];
 
   return (
     <ContentProvider content={content}>
+      <MotionConfig reducedMotion="user">
       <PresentationProvider value={api}>
+        <ResumeDialogProvider>
         <ProjectDialogProvider>
           <div className="relative h-dvh overflow-hidden bg-navy-950">
             <div ref={scroller} className="relative h-full overflow-y-auto">
@@ -193,6 +221,7 @@ export function Presentation({ content }: { content: Content }) {
               </div>
 
               <div className="flex items-center gap-1.5">
+                <ResumeControl />
                 <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-navy-900/70 text-ink-200 hover:text-white disabled:opacity-30">
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -209,7 +238,9 @@ export function Presentation({ content }: { content: Content }) {
             </div>
           </div>
         </ProjectDialogProvider>
+        </ResumeDialogProvider>
       </PresentationProvider>
+      </MotionConfig>
     </ContentProvider>
   );
 }

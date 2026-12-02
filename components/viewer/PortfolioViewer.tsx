@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { MotionConfig } from "framer-motion";
+import { ResumeDialogProvider } from "./Resume";
 import type { Content } from "@/lib/content/schema";
 import { ContentProvider, useContent } from "./ContentContext";
 import { ProjectDialogProvider } from "./ProjectDialog";
@@ -32,6 +34,9 @@ export function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-500">
+          <Link href="/resume" className="hover:text-white">
+            Résumé
+          </Link>
           <Link href="/summary" className="hover:text-white">
             Executive summary
           </Link>
@@ -48,6 +53,8 @@ export function Footer() {
 export function PortfolioViewer({ content }: { content: Content }) {
   return (
     <ContentProvider content={content}>
+      <MotionConfig reducedMotion="user">
+      <ResumeDialogProvider syncHash>
       <ProjectDialogProvider>
         <Nav />
         <main>
@@ -61,6 +68,8 @@ export function PortfolioViewer({ content }: { content: Content }) {
         <BackToTop />
         <KeyboardShortcuts />
       </ProjectDialogProvider>
+      </ResumeDialogProvider>
+      </MotionConfig>
     </ContentProvider>
   );
 }

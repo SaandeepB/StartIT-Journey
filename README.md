@@ -10,6 +10,7 @@ built-in content editor so it can be updated from any device without touching co
 | `/` | The five-section portfolio: Introduction, The Journey, Projects & Impact, Growth & Feedback, What's Next |
 | `/present` | Presentation mode: one section per slide, full-screen, no editing controls |
 | `/summary` | One-page executive summary, print / save-as-PDF friendly |
+| `/resume` | The résumé as a page, with Download PDF / print (also opens in a dialog from the front page, the nav and `/#resume`) |
 | `/rotations/1` … `/3` | Dedicated rotation portfolio pages |
 | `/projects/<id>` | Deep link to a single case study |
 | `/edit` | Password-protected content editor (never linked from the viewer) |

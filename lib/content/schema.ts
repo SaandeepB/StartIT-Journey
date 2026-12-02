@@ -115,9 +115,13 @@ export const RotationSchema = z.object({
   learnings: strList("Important learnings from this rotation"),
   rank: meta(z.number().nullable().default(null), {
     label: "My ranking",
-    help: "Your preference ranking of this rotation (1 = top pick). Leave empty to hide the ranking.",
+    help: "Where this rotation sits in your ranking (1, 2 or 3). Leave empty to hide it from the ranking.",
   }),
-  rankReason: longText("One or two sentences on why it sits at this rank", 2, "Why this rank"),
+  rankReason: longText("One or two sentences on why it sits at this rank", 2, "Why this ranking"),
+  rankHeadline: text(
+    "Up to ~60 characters, shown under the team name on the front-page podium. Leave empty to hide it.",
+    "Podium line",
+  ),
 });
 export type Rotation = z.infer<typeof RotationSchema>;
 
@@ -299,6 +303,11 @@ export const ProfileSchema = z.object({
   linkedin: text("Optional — full URL"),
 });
 
+export const DecisionSchema = z.object({
+  title: text("The decision leadership is asked to make, shown above the podium"),
+  context: longText("One or two sentences under it", 2),
+});
+
 export const ExecutiveSummarySchema = z.object({
   headline: text(),
   summary: longText("Three or four sentences a senior leader can read in 30 seconds", 5),
@@ -320,6 +329,41 @@ export const SettingsSchema = z.object({
   }),
 });
 
+/* ── Résumé ──────────────────────────────────────────────────────────────── */
+
+export const ResumeRoleSchema = z.object({
+  organization: text("Company and team, e.g. Siemens Digital Industries Software"),
+  role: text("Job title as it appears on your résumé"),
+  dates: text("e.g. June 2025 – Present"),
+  bullets: strList("One achievement per line"),
+});
+
+export const ResumeEducationSchema = z.object({
+  degree: text(),
+  school: text(),
+  dates: text(),
+  detail: text("e.g. GPA 3.8"),
+  coursework: text(),
+});
+
+export const ResumeSkillSchema = z.object({
+  area: text("e.g. Marketing measurement"),
+  tools: text("Skills and tools, comma separated"),
+  years: text("Optional, e.g. 4+. The column only appears once any row has a value."),
+  level: text("e.g. Advanced, Proficient, Intermediate"),
+});
+
+export const ResumeSchema = z.object({
+  pdfUrl: text("Optional: path to a PDF of your résumé, e.g. /docs/Saandeep-Boda-Resume.pdf. Without one, visitors can save the résumé page as a PDF. Avoid pasting a public upload link."),
+  contacts: strList("Shown under your name (email, LinkedIn, GitHub…). Think twice before adding a phone number to a shared link."),
+  experience: z.array(ResumeRoleSchema).default([]),
+  education: z.array(ResumeEducationSchema).default([]),
+  certifications: strList(),
+  leadership: strList("Leadership, teaching and awards. Text before the first colon is shown in bold."),
+  skills: z.array(ResumeSkillSchema).default([]),
+});
+export type Resume = z.infer<typeof ResumeSchema>;
+
 /* ── Root document ───────────────────────────────────────────────────────── */
 
 export const ContentSchema = z.object({
@@ -339,6 +383,8 @@ export const ContentSchema = z.object({
   connectingDots: ConnectingDotsSchema,
   proposedRole: ProposedRoleSchema,
   executiveSummary: ExecutiveSummarySchema,
+  resume: ResumeSchema.default({}),
+  decision: DecisionSchema.default({}),
   settings: SettingsSchema.default({}),
 });
 
@@ -355,12 +401,14 @@ export const EDITOR_SECTIONS: {
   group: string;
 }[] = [
   { group: "01 Introduction", key: "profile", title: "Profile & introduction", description: "Name, program, headline, narrative, key capabilities and photo." },
+  { group: "01 Introduction", key: "resume", title: "Résumé", description: "Shown on the front page and at /resume. Experience, education, certifications, leadership and skills." },
   { group: "02 The Journey", key: "rotations", title: "Rotations", description: "The three teams: dates, people, responsibilities, tools, learnings and your ranking." },
-  { group: "02 The Journey", key: "moments", title: "Highs, lows & turning points", description: "Shown inside each rotation. Pick the rotation each moment belongs to." },
+  { group: "02 The Journey", key: "moments", title: "Highs, lows & turning points", description: "Shown inside each rotation. Select the rotation each moment belongs to." },
   { group: "02 The Journey", key: "beyond", title: "Beyond the rotations", description: "Roles outside your rotations and memories worth sharing, with photos." },
   { group: "03 Projects & Impact", key: "projects", title: "Projects", description: "Case studies organised by rotation. The most important section." },
   { group: "03 Projects & Impact", key: "aiInitiatives", title: "AI initiatives", description: "Before/after workflows, what you built, status and next steps." },
   { group: "04 Growth & Feedback", key: "performance", title: "Performance reviews", description: "Final ratings, scales, manager feedback and supporting evidence." },
+  { group: "05 What's Next", key: "decision", title: "The decision to be made", description: "The question above the front-page podium. The ranking itself comes from each rotation's ranking fields." },
   { group: "05 What's Next", key: "connectingDots", title: "Connecting the dots", description: "The strategic synthesis across rotations." },
   { group: "05 What's Next", key: "proposedRole", title: "Proposed role", description: "Role title, positioning, pillars and closing message." },
   { group: "Other", key: "executiveSummary", title: "Executive summary", description: "The one-page version for leadership (/summary)." },

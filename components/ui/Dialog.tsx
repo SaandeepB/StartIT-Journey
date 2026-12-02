@@ -32,10 +32,30 @@ export function Dialog({
 
   useEffect(() => {
     if (!open) return;
+    // Return focus to whatever opened the dialog once it closes.
+    const opener = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
         onClose();
+        return;
+      }
+      // Keep Tab / Shift+Tab inside the dialog.
+      if (e.key === "Tab" && panel.current) {
+        const focusable = panel.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || active === panel.current)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     document.addEventListener("keydown", onKey);
@@ -45,6 +65,7 @@ export function Dialog({
       document.removeEventListener("keydown", onKey);
       delete document.body.dataset.dialogOpen;
       window.clearTimeout(t);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 

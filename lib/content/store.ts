@@ -3,7 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { Redis } from "@upstash/redis";
 import { ContentSchema, type Content } from "./schema";
-import { DEFAULT_CONTENT } from "./defaults";
+import { DEFAULT_CONTENT, fillMissingSections } from "./defaults";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Content store — a single JSON document plus a short version history.
@@ -204,6 +204,7 @@ function mergeDefaults(base: unknown, stored: unknown): unknown {
 }
 
 export function normalise(raw: unknown): Content {
+  raw = fillMissingSections(raw);
   const direct = ContentSchema.safeParse(raw);
   if (direct.success) return direct.data;
   const merged = ContentSchema.safeParse(mergeDefaults(DEFAULT_CONTENT, raw));
