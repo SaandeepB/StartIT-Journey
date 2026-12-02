@@ -73,6 +73,16 @@ function Step({ item, linked, now }: { item: RankedRotation; linked: boolean; no
       >
         <Text>{rotation.teamName}</Text>
       </span>
+      {hasText(rotation.manager) && (
+        <span className="mt-1 block text-[11px] leading-snug sm:text-[13px]">
+          <span className="block text-ink-400 sm:inline">
+            Manager<span className="max-sm:hidden"> · </span>
+          </span>
+          <span className="text-ink-100">
+            <Text>{rotation.manager}</Text>
+          </span>
+        </span>
+      )}
       {hasText(rotation.rankHeadline) && (
         <span className="mt-1 hidden text-[13px] leading-snug text-ink-300 sm:line-clamp-2">
           <Text>{rotation.rankHeadline}</Text>
