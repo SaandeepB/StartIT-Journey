@@ -13,12 +13,11 @@ import {
   ordinal,
   rankedRotations,
   rotationColor,
-  shortRange,
   type RankedRotation,
 } from "@/lib/content/helpers";
 import { cn, dateRange } from "@/lib/utils";
 
-const FALLBACK_TITLE = "Which team I join full-time.";
+const FALLBACK_TITLE = "The Podium";
 const FALLBACK_CONTEXT = "Here is my ranking of the three teams I rotated through, 1st to 3rd.";
 
 /** "1st" with the suffix set small and raised, like a race result. */
@@ -55,15 +54,10 @@ function Step({ item, linked, now }: { item: RankedRotation; linked: boolean; no
   const color = rotationColor(index);
   const first = rank === 1;
   const delay = RISE_DELAY[rank] ?? 0.4;
-  const range = shortRange(rotation.startDate, rotation.endDate);
 
   const team = (
     <>
       <span className="sr-only">Ranked {ordinal(rank)}: </span>
-      <span className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-400">
-        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} aria-hidden />
-        {range}
-      </span>
       {now && isInProgress(rotation, now) && (
         <Badge variant="outline" className="mt-1.5">
           In progress
@@ -230,7 +224,7 @@ export function RankingReasons() {
   return (
     <div id="ranking" className="mt-14 scroll-mt-24">
       <div className="eyebrow">The decision to be made</div>
-      <h3 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">My ranking, and why</h3>
+      <h3 className="mt-3 text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">The podium, and why</h3>
       <ol className="mt-6 space-y-3">
         {ranked.map(({ rotation, index, rank }) => {
           const dates = dateRange(rotation.startDate, rotation.endDate, "");

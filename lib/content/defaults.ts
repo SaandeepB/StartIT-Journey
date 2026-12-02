@@ -604,11 +604,11 @@ export const DEFAULT_CONTENT: Content = {
 
   resume: {
     pdfUrl: "/docs/Saandeep-Boda-Resume.pdf",
-    contacts: ["saandeepboda6799@gmail.com", "linkedin.com/in/saandeepboda", "github.com/SaandeepB"],
+    contacts: ["linkedin.com/in/saandeepboda", "github.com/SaandeepB"],
     experience: [
       {
         organization: "Siemens Digital Industries Software",
-        role: "Marketing Coordinator (Start It Rotational Program)",
+        role: "Marketing Analyst (Start IT Rotational Program)",
         dates: "June 2025 – Present",
         bullets: [
           "Helped implement U-shaped multi-touch attribution (MTA) for paid search and paid social with a monthly refresh, and set up MMM-ready data foundations across paid media, customer journey, and business outcome data.",
@@ -666,7 +666,7 @@ export const DEFAULT_CONTENT: Content = {
   },
 
   decision: {
-    title: "Which team I join full-time.",
+    title: "The Podium",
     context: "The Start IT Program ends in December 2026. Here is my ranking of the three teams I rotated through, 1st to 3rd.",
   },
 
