@@ -9,6 +9,8 @@ import { useProjectDialog } from "../ProjectDialog";
 import { Chips, OwnershipBadge } from "../ProjectBits";
 import { RotationMoments } from "./Moments";
 import { Beyond } from "./Beyond";
+import { ThemeCard } from "./Intro";
+import { RankPill } from "../Podium";
 import { Badge } from "@/components/ui/Badge";
 import { Container, Label, SectionHeading } from "@/components/ui/SectionHeading";
 import { Paragraphs, Text } from "@/components/ui/Text";
@@ -38,7 +40,10 @@ export function RotationDetail({ index, standalone }: { index: number; standalon
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="card relative overflow-hidden p-6 lg:col-span-4">
         <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: color }} aria-hidden />
-        <div className="eyebrow">Rotation {index + 1}</div>
+        <div className="flex items-center justify-between gap-3">
+          <div className="eyebrow">Rotation {index + 1}</div>
+          {rotation.rank != null && <RankPill rank={rotation.rank} />}
+        </div>
         <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white">
           <Text>{rotation.teamName}</Text>
         </h3>
@@ -166,12 +171,19 @@ export function Journey() {
   return (
     <section id="journey" className="relative py-24 sm:py-32">
       <Container>
-        <SectionHeading
-          number="02"
-          eyebrow="The Journey"
-          title="Three teams. Three vantage points on the same marketing engine."
-          intro="Each rotation covered a different part of marketing, with its own workflows, stakeholders and tools. Select a rotation to see what it involved, including its high, its low and what I learned."
-        />
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+          <SectionHeading
+            number="02"
+            eyebrow="The Journey"
+            title="Three teams. Three vantage points on the same marketing engine."
+            intro="Each rotation covered a different part of marketing, with its own workflows, stakeholders and tools. Select a rotation to see what it involved, including its high, its low and what I learned."
+          />
+          </div>
+          <div className="lg:col-span-5">
+            <ThemeCard />
+          </div>
+        </div>
 
         <div className="relative mt-14">
           <div className="absolute left-0 right-0 top-[9px] h-px bg-white/10" aria-hidden />

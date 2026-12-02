@@ -99,7 +99,7 @@ export function humanize(option: string): string {
   return option.charAt(0).toUpperCase() + option.slice(1).replace(/-/g, " ");
 }
 
-const TITLE_KEYS = ["title", "name", "teamName", "theme", "label", "roleTitle", "headline"];
+const TITLE_KEYS = ["title", "name", "teamName", "theme", "label", "roleTitle", "role", "degree", "area", "headline"];
 
 export function itemTitle(item: unknown, fallback: string): string {
   if (item && typeof item === "object") {

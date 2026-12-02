@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, Menu, Play, X } from "lucide-react";
+import { FileText, FileUser, Menu, Play, X } from "lucide-react";
 import { useContent } from "./ContentContext";
 import { SECTIONS, SECTION_IDS, scrollToSection } from "./sections";
 import { useActiveSection } from "./useActiveSection";
 import { ScrollProgress } from "./ScrollProgress";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { useResumeDialog } from "./Resume";
 import { Container } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,8 @@ export function Nav() {
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { openResume } = useResumeDialog();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -93,14 +96,18 @@ export function Nav() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <Button variant="secondary" size="sm" onClick={openResume} aria-haspopup="dialog">
+              <FileUser className="h-4 w-4" /> Résumé
+            </Button>
             <ButtonLink href="/summary" variant="ghost" size="sm" className="max-sm:hidden">
               <FileText className="h-4 w-4" /> Summary
             </ButtonLink>
-            <ButtonLink href="/present" variant="primary" size="sm">
+            <ButtonLink href="/present" variant="primary" size="sm" className="max-sm:hidden">
               <Play className="h-3.5 w-3.5" /> Present
             </ButtonLink>
             <button
               type="button"
+              ref={menuButton}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-ink-200 lg:hidden"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
@@ -131,6 +138,26 @@ export function Nav() {
               </button>
             </div>
             <nav className="flex-1 overflow-y-auto px-5 pb-8" aria-label="Sections">
+              <div className="mb-4 grid grid-cols-2 gap-3">
+                <Button
+                  variant="primary"
+                  className="h-11"
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    setOpen(false);
+                    // Focus the header menu button first, so closing the résumé returns focus to it.
+                    window.setTimeout(() => {
+                      menuButton.current?.focus({ preventScroll: true });
+                      openResume();
+                    }, 50);
+                  }}
+                >
+                  <FileUser className="h-4 w-4" /> Résumé
+                </Button>
+                <ButtonLink href="/present" variant="secondary" className="h-11">
+                  <Play className="h-3.5 w-3.5" /> Present
+                </ButtonLink>
+              </div>
               <ul className="divide-y divide-white/8">
                 {SECTIONS.map((s) => (
                   <li key={s.id}>

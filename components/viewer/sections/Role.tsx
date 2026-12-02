@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Bot, ChartColumn, FileText, Link2, Mail, Network, Users, Workflow } from "lucide-react";
+import { Bot, ChartColumn, FileText, FileUser, Link2, Mail, Network, Users, Workflow } from "lucide-react";
 import { useContent } from "../ContentContext";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { useResumeDialog } from "../Resume";
 import { Block, Label } from "@/components/ui/SectionHeading";
 import { Paragraphs, Text } from "@/components/ui/Text";
 import { hasText } from "@/lib/content/helpers";
@@ -14,6 +15,7 @@ export function Role({ part }: { part?: boolean }) {
   const content = useContent();
   const role = content.proposedRole;
   const { profile } = content;
+  const { openResume } = useResumeDialog();
 
   return (
     <Block id="role" part={part}
@@ -75,6 +77,9 @@ export function Role({ part }: { part?: boolean }) {
               <ButtonLink href="/summary" variant="primary" size="lg">
                 <FileText className="h-4 w-4" /> Executive summary
               </ButtonLink>
+              <Button variant="secondary" size="lg" onClick={openResume} aria-haspopup="dialog">
+                <FileUser className="h-4 w-4" /> Résumé
+              </Button>
               {hasText(profile.email) && (
                 <a href={`mailto:${profile.email}`} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm text-ink-100 hover:bg-white/[0.06]">
                   <Mail className="h-4 w-4" /> {profile.email}

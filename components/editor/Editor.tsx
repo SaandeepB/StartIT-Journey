@@ -17,6 +17,7 @@ import {
   TriangleAlert,
   Upload,
 } from "lucide-react";
+import { fillMissingSections } from "@/lib/content/defaults";
 import { ContentSchema, EDITOR_SECTIONS, countPlaceholders, type Content, type SectionKey } from "@/lib/content/schema";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -171,7 +172,7 @@ export function Editor({ initial, status }: { initial: Content; status: EditorSt
 
   async function importJson(file: File) {
     try {
-      const parsed = ContentSchema.safeParse(JSON.parse(await file.text()));
+      const parsed = ContentSchema.safeParse(fillMissingSections(JSON.parse(await file.text())));
       if (!parsed.success) {
         setNotice({ kind: "error", text: "That file is not a valid portfolio export.", issues: parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".")}: ${i.message}`) });
         return;
@@ -289,7 +290,7 @@ export function Editor({ initial, status }: { initial: Content; status: EditorSt
         {draft && (
           <Banner tone="info">
             You have an unsaved draft from {fmt(draft.savedAt)} in this browser.{" "}
-            <button type="button" className="underline" onClick={() => { setDoc(draft.doc); setDraft(null); }}>Restore it</button>
+            <button type="button" className="underline" onClick={() => { const restored = ContentSchema.safeParse(fillMissingSections(draft.doc)); setDoc(restored.success ? restored.data : draft.doc); setDraft(null); }}>Restore it</button>
             {" · "}
             <button type="button" className="underline" onClick={() => { localStorage.removeItem(DRAFT_KEY); setDraft(null); }}>Discard</button>
           </Banner>

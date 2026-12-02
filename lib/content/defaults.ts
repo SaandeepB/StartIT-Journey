@@ -73,7 +73,8 @@ export const DEFAULT_CONTENT: Content = {
       ],
       rank: 1,
       rankReason:
-        "My top pick because it is the closest fit to my skill set and to the role I want next: hands-on analytics, from a marketing mix model in Python and SQL to Amplitude dashboards and analytics requests from teams across Siemens, where the work shapes how marketing decides where to spend.",
+        "Ranked first because it is the closest fit to my skill set and to the role I want next: hands-on analytics, from a marketing mix model in Python and SQL to Amplitude dashboards and analytics requests from teams across Siemens, where the work shapes how marketing decides where to spend.",
+      rankHeadline: "Closest fit to my skill set and the role I want next",
     },
     {
       id: R2,
@@ -100,7 +101,8 @@ export const DEFAULT_CONTENT: Content = {
       ],
       rank: 2,
       rankReason:
-        "Second because it showed me the other half of the role I want: taking analytics into a marketing execution team. I learned how campaigns actually run, built the team's quarterly reporting framework, and saw how much analytics and AI can do for a non-technical team. It would also mean collaborating with Craig, who is thinking ahead about AI and how workflows connect across Siemens.",
+        "Ranked second because it showed me the other half of the role I want: taking analytics into a marketing execution team. I learned how campaigns actually run, built the team's quarterly reporting framework, and saw how much analytics and AI can do for a non-technical team. It would also mean collaborating with Craig, who is thinking ahead about AI and how workflows connect across Siemens.",
+      rankHeadline: "The other half of the role: analytics inside an execution team",
     },
     {
       id: R3,
@@ -123,6 +125,7 @@ export const DEFAULT_CONTENT: Content = {
       rank: 3,
       rankReason:
         "Ranked third for practical reasons rather than the work itself: collaborating day to day with an EMEA team across a significant time-zone difference was harder. The rotation itself completed my view of the marketing workflow.",
+      rankHeadline: "Practical reasons: the time-zone gap, not the work",
     },
   ],
 
@@ -599,9 +602,89 @@ export const DEFAULT_CONTENT: Content = {
     ],
   },
 
+  resume: {
+    pdfUrl: "/docs/Saandeep-Boda-Resume.pdf",
+    contacts: ["saandeepboda6799@gmail.com", "linkedin.com/in/saandeepboda", "github.com/SaandeepB"],
+    experience: [
+      {
+        organization: "Siemens Digital Industries Software",
+        role: "Marketing Coordinator (Start It Rotational Program)",
+        dates: "June 2025 – Present",
+        bullets: [
+          "Helped implement U-shaped multi-touch attribution (MTA) for paid search and paid social with a monthly refresh, and set up MMM-ready data foundations across paid media, customer journey, and business outcome data.",
+          "Contribute to a media recommendation engine that extends MTA into MMM-style budget recommendations.",
+          "Analyze B2B campaign performance across Google Ads, Google Analytics, Amplitude, and Looker, turning CPC, CTR, conversion, and engagement trends into executive-ready recommendations by solution domain and country.",
+          "Gained hands-on experience with Search ads for SD 11 and SD 21; now assisting the Italy Field Execution team.",
+          "Build Amplitude derived properties (chained regex and SWITCH logic) that classify campaign UTMs into solution-domain and account labels; led an Amplitude enablement session for the Analytics and Insights team.",
+          "Help build AI-assisted reporting tools (an LLM-based EMEA Marketing Assistant for QBR reporting and an AI layer on Field Execution Power BI dashboards) and Hydra applications for other ad hoc use cases.",
+          "Beyond rotation work, member of the Siemens GPT trainer community and mentor for the Siemens Immersive Design Challenge.",
+        ],
+      },
+      {
+        organization: "Siemens Digital Industries Software",
+        role: "E-Commerce Marketing Analyst",
+        dates: "May 2024 – May 2025",
+        bullets: [
+          "Segmented 600+ digital store customers using Google Analytics, Bombora intent, and HG Insights data to support account targeting, campaign planning, and customer engagement analysis.",
+          "Supported attribution and measurement by evaluating customer journeys, channel touchpoints, order behavior, and pre-conversion engagement signals.",
+          "Evaluated purchase history, customer behavior, and product affinity patterns to identify cross-sell and propensity-to-buy opportunities for B2B e-commerce customers.",
+        ],
+      },
+      {
+        organization: "The Smart Cube (a WNS company)",
+        role: "Senior Data Analyst (promoted from Data Analyst)",
+        dates: "August 2021 – July 2023",
+        bullets: [
+          "Analyzed 100+ regression-based MMM models to quantify the impact of volume drivers on revenue growth for a Fortune 500 snacks and beverage client, identifying revenue improvement opportunities of 6%–18%.",
+          "Integrated Nielsen, promotional, competitor, and internal business datasets into MMM workflows across 80+ KPIs to support revenue decomposition and marketing effectiveness analysis.",
+          "Applied regression analysis to measure price elasticity for a Fortune 500 retail client, supporting pricing strategy decisions and contributing to a 7% revenue lift.",
+          "Presented recommendations to brand teams, senior management, and CFO-level stakeholders, improving decision-making workflows by 20%.",
+          "Built geography-level Excel dashboards that raised stakeholder engagement by 20%, and a Python Streamlit simulator of price curves and projected revenue that cut decision-making time by 50%.",
+          "Transformed cross-functional marketing and sales data in R (30% less preprocessing time) and validated KPI hierarchy data for 7 products and 40 KPIs in SQL (2 hours less recurring processing).",
+        ],
+      },
+    ],
+    education: [
+      { degree: "Master of Science, Business Analytics and AI (STEM): Recipient of Marketing Analytics Fellowship", school: "The University of Texas at Dallas", dates: "May 2025", detail: "GPA 3.8", coursework: "Pricing Analytics, Marketing Web Analytics, Modeling with Python, Causal A/B Testing, Predictive Analytics" },
+    ],
+    certifications: ["AIM Levels 0, 1 and 2", "Aryma Labs MMM Foundation & Advanced", "Decision Science", "Marketing Engineering by Profound"],
+    leadership: [
+      "Graduate Teaching Assistant, Naveen Jindal School of Management, UT Dallas (Jan–May 2024): mentored 250+ students and graded 330+ assignments across Database Foundations, IT for Business, and Web Design courses.",
+      "Business Analytics Leadership Council, UT Dallas (2023–2025): President (Spring 2025), Mentoring Team Lead (Fall 2024), Mentoring Team member (2023–2024).",
+      "Awards: Marketing Analytics Fellowship, UT Dallas | Best Outgoing Student, Business Analytics and AI | Nash Leader",
+    ],
+    skills: [
+      { area: "Marketing measurement", tools: "Marketing mix modeling (MMM), U-shaped multi-touch attribution (MTA), incrementality, campaign measurement, media effectiveness, ROI and budget optimization, price elasticity", years: "", level: "Advanced" },
+      { area: "Generative AI & agents", tools: "Prompt engineering, LLM assistants, Siemens GPT, Microsoft 365 Copilot, ChatGPT, multi-agent workflows (LangGraph), voice agents (Sarvam AI), Claude Code (subagents, skills), MCP, AI evals and guardrails", years: "", level: "Proficient" },
+      { area: "Statistics & ML", tools: "Regression, time series, forecasting, clustering, causal A/B testing, hypothesis testing, customer segmentation, predictive and propensity modeling", years: "", level: "Advanced" },
+      { area: "Programming & data", tools: "SQL, Python (pandas, NumPy, matplotlib), R (tidyverse), SAS, Snowflake, Alteryx, regex", years: "", level: "Advanced" },
+      { area: "App building", tools: "FastAPI, React, Next.js, TypeScript, Swift, Git/GitHub, Vercel, pytest, Mendix (low-code)", years: "", level: "Intermediate" },
+      { area: "BI & reporting", tools: "Power BI (semantic models), Tableau, Looker, Excel, PowerPoint, Streamlit", years: "", level: "Advanced" },
+      { area: "Marketing analytics", tools: "Google Ads, Google Analytics, Adobe Analytics, Amplitude, FullStory, Matomo, UTM taxonomy", years: "", level: "Advanced" },
+      { area: "B2B data & CRM", tools: "Salesforce, Bombora intent, HG Insights, account engagement and ABM analytics", years: "", level: "Proficient" },
+    ],
+  },
+
+  decision: {
+    title: "Which team I join full-time.",
+    context: "The Start IT Program ends in December 2026. Here is my ranking of the three teams I rotated through, 1st to 3rd.",
+  },
+
   settings: {
     highlightPlaceholders: true,
     showSampleBadges: true,
     showMetricsWithoutValues: true,
   },
 };
+
+/**
+ * Give a stored, imported or drafted document every top-level section it is
+ * missing (e.g. sections added after it was saved), using the built-in content.
+ * Without this, schema defaults would turn a missing section into an empty one.
+ */
+export function fillMissingSections(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+  const filled: Record<string, unknown> = { ...(raw as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(DEFAULT_CONTENT)) if (!(k in filled)) filled[k] = v;
+  return filled;
+}

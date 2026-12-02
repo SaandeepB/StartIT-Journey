@@ -44,8 +44,10 @@ export function ButtonLink({
   target,
   rel,
   prefetch,
+  "aria-label": ariaLabel,
 }: {
   href: string;
+  "aria-label"?: string;
   variant?: Variant;
   size?: Size;
   className?: string;
@@ -55,7 +57,7 @@ export function ButtonLink({
   prefetch?: boolean;
 }) {
   return (
-    <Link href={href} className={buttonClasses(variant, size, className)} target={target} rel={rel} prefetch={prefetch}>
+    <Link href={href} className={buttonClasses(variant, size, className)} target={target} rel={rel} prefetch={prefetch} aria-label={ariaLabel}>
       {children}
     </Link>
   );
