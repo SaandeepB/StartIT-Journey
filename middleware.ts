@@ -2,10 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE_EDIT, COOKIE_VIEW, verifyToken } from "@/lib/auth";
 
 /**
- * Optional viewer gate. When VIEW_PASSWORD is set, every page and content API
- * requires a valid view (or edit) cookie; otherwise visitors are redirected to
- * /unlock. Without VIEW_PASSWORD the site is unlisted but open to anyone with
- * the link.
+ * Optional viewer gate. When VIEW_PASSWORD is set, every page, the content API,
+ * photos and the résumé PDF require a valid view (or edit) cookie; otherwise
+ * visitors are redirected to /unlock. Without VIEW_PASSWORD the site is unlisted
+ * but open to anyone with the link.
  */
 export async function middleware(req: NextRequest) {
   if (!process.env.VIEW_PASSWORD) return NextResponse.next();
@@ -32,5 +32,7 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|icon.svg|fonts/|.*\\.(?:png|jpg|jpeg|svg|webp|ico|woff2?)$).*)"],
+  // Only framework bundles and what the unlock page itself needs stay public.
+  // Photos (/images), uploads, the résumé PDF (/docs) and /_next/image are gated.
+  matcher: ["/((?!_next/static|favicon.ico|robots.txt|icon.svg).*)"],
 };

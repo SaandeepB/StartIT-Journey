@@ -133,8 +133,9 @@ Changes are live immediately for everyone with the link — no redeploy, no URL 
   directory or gallery. **It does not stop forwarding.** Anyone who receives the link can open
   it and pass it on.
 - *Restricted* means a viewer must prove something before seeing the content. Set
-  `VIEW_PASSWORD` to turn on the built-in password gate: every page and the content API
-  redirect to `/unlock` until the password is entered (remembered for 30 days on that device).
+  `VIEW_PASSWORD` to turn on the built-in password gate: every page, the content API, photos
+  and the résumé PDF redirect to `/unlock` until the password is entered (remembered for 30
+  days on that device).
   Give the password separately from the link. This is simple, shared-secret protection:
   good for “leadership and mentors only”, not a substitute for company SSO.
 - For genuinely confidential material, host inside the company network or behind your
@@ -148,6 +149,7 @@ Changes are live immediately for everyone with the link — no redeploy, no URL 
 - Database and Blob credentials exist only as server environment variables and are used by
   server-side route handlers. The browser only ever receives rendered content JSON.
 - Login cookies are HMAC-signed with `AUTH_SECRET`, `httpOnly`, `Secure` in production.
+  Always set `AUTH_SECRET`; editor cookies are only honoured while `EDIT_PASSWORD` is set.
   Password checks are constant-time and throttled (10 attempts / 15 min per IP, per instance).
 - Nothing is sent to third parties. Fonts are self-hosted. No analytics.
 
