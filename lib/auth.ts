@@ -73,6 +73,10 @@ export async function createToken(role: Role, maxAgeSeconds: number): Promise<st
 
 export async function verifyToken(token: string | undefined, role: Role): Promise<boolean> {
   if (!token) return false;
+  // Editor cookies mean nothing while editing is switched off. Without this, a
+  // deployment missing AUTH_SECRET signs with a secret derived only from the
+  // view password, and anyone who knows it could mint an editor cookie.
+  if (role === "edit" && !isEditEnabled()) return false;
   const parts = token.split(".");
   if (parts.length !== 3) return false;
   const [r, expStr, sig] = parts;
