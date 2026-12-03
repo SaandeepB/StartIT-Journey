@@ -73,7 +73,7 @@ export const DEFAULT_CONTENT: Content = {
       ],
       rank: 1,
       rankReason:
-        "Ranked first because it is the closest fit to my skill set and to the role I want next: hands-on analytics, from a marketing mix model in Python and SQL to Amplitude dashboards and analytics requests from teams across Siemens, where the work shapes how marketing decides where to spend.",
+        "Ranked first because it sits closest to my skill set and the role I want next: working at the intersection of AI, analytics and marketing workflows as a Senior Marketing Analyst or Forward Deployed Marketing Engineer. DAA is where I put the analytics side to work: building the data foundation for a B2B marketing mix model, rebuilding the team's Amplitude dashboards, and working through requests from across Siemens that showed me how many kinds of problems analytics can solve.",
       rankHeadline: "Closest fit to my skill set and the role I want next",
     },
     {
